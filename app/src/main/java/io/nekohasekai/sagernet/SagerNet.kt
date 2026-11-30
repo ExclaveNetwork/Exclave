@@ -176,12 +176,12 @@ class SagerNet : Application(),
             val keyStore = KeyStore.getInstance("AndroidCAStore")
             keyStore.load(null, null)
             val stringWriter = StringWriter()
-            val pemWriter = PemWriter(stringWriter)
-            val aliases = keyStore.aliases()
-            while (aliases.hasMoreElements()) {
-                pemWriter.writeObject(PemObject("CERTIFICATE", keyStore.getCertificate(aliases.nextElement()).encoded))
+            PemWriter(stringWriter).use {
+                val aliases = keyStore.aliases()
+                while (aliases.hasMoreElements()) {
+                    it.writeObject(PemObject("CERTIFICATE", keyStore.getCertificate(aliases.nextElement()).encoded))
+                }
             }
-            pemWriter.close()
             return stringWriter.toString().toByteArray()
         } catch (e: Exception) {
             throw e

@@ -117,17 +117,18 @@ fun TrustTunnelBean.toUri(): String {
         }
         if (certificate.isNotEmpty()) {
             val derArray = ByteArrayOutputStream()
-            val pemParser = PEMParser(StringReader(certificate))
-            while (true) {
-                try {
-                    val obj = pemParser.readPemObject() ?: break
-                    if (obj.type != "CERTIFICATE" || obj.headers.isNotEmpty()) {
+            PEMParser(StringReader(certificate)).use {
+                while (true) {
+                    try {
+                        val obj = it.readPemObject() ?: break
+                        if (obj.type != "CERTIFICATE" || obj.headers.isNotEmpty()) {
+                            continue
+                        }
+                        X509CertificateHolder(obj.content)
+                        derArray.write(obj.content)
+                    } catch (_: Exception) {
                         continue
                     }
-                    X509CertificateHolder(obj.content)
-                    derArray.write(obj.content)
-                } catch (_: Exception) {
-                    continue
                 }
             }
             if (derArray.size() > 0) {
@@ -207,11 +208,11 @@ fun parseTrustTunnel(url: String): List<TrustTunnelBean> {
                 Tag.Certificate.code -> {
                     val certs = CertificateFactory.getInstance("X.509").generateCertificates(value.inputStream())
                     val stringWriter = StringWriter()
-                    val pemWriter = PemWriter(stringWriter)
-                    for (cert in certs) {
-                        pemWriter.writeObject(PemObject("CERTIFICATE", cert.encoded))
+                    PemWriter(stringWriter).use {
+                        for (cert in certs) {
+                            it.writeObject(PemObject("CERTIFICATE", cert.encoded))
+                        }
                     }
-                    pemWriter.close()
                     bean.certificate = stringWriter.toString()
                     require(!bean.certificate.isNullOrEmpty()) { "invalid Certificate" }
                 }
