@@ -100,7 +100,7 @@
             app:summary="@string/allow_insecure_sum"
             app:title="@string/allow_insecure" />
         <io.nekohasekai.sagernet.widget.SimpleMenuPreference
-            app:entries="@array/utls_entry"
+            app:entries="@array/utls_value"
             app:entryValues="@array/utls_value"
             app:icon="@drawable/ic_baseline_fingerprint_24"
             app:key="serverUTLSFingerprint"
@@ -127,14 +127,6 @@
             app:icon="@drawable/ic_baseline_person_24"
             app:key="serverRealityShortId"
             app:title="@string/reality_short_id"
-            app:useSimpleSummaryProvider="true" />
-        <io.nekohasekai.sagernet.widget.SimpleMenuPreference
-            app:entries="@array/reality_fingerprint_entry"
-            app:entryValues="@array/reality_fingerprint_value"
-            app:icon="@drawable/ic_baseline_fingerprint_24"
-            app:key="serverRealityFingerprint"
-            app:singleLineTitle="false"
-            app:title="@string/reality_fingerprint"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreference
             app:icon="@drawable/baseline_construction_24"

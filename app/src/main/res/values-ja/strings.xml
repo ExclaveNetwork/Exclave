@@ -394,7 +394,6 @@
     <string name="tuic_zero_rtt_handshake">0-RTT ハンドシェイク</string>
     <string name="reality_public_key">REALITY 公開鍵</string>
     <string name="reality_short_id">REALITY Short ID</string>
-    <string name="reality_fingerprint">REALITY uTLS 指紋</string>
     <string name="wireguard_reserved">予約済</string>
     <string name="bootstrap_dns">最初のDNS</string>
     <string name="use_local_dns_as_bootstrap_dns">システムDNSをブートストラップDNSとして使う</string>

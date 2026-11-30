@@ -32,6 +32,7 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.fmt.anytls.AnyTLSBean
 import io.nekohasekai.sagernet.ktx.unwrapIDN
+import io.nekohasekai.sagernet.widget.SimpleMenuPreference
 
 class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
 
@@ -58,7 +59,6 @@ class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
         DataStore.serverEchQueryName = echQueryName
         DataStore.serverRealityPublicKey = realityPublicKey
         DataStore.serverRealityShortId = realityShortId
-        DataStore.serverRealityFingerprint = realityFingerprint
         DataStore.serverRealityDisableX25519Mlkem768 = realityDisableX25519Mlkem768
         DataStore.serverAllowInsecure = allowInsecure
         DataStore.serverMtlsCertificate = mtlsCertificate
@@ -88,7 +88,6 @@ class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
         echQueryName = DataStore.serverEchQueryName
         realityPublicKey = DataStore.serverRealityPublicKey
         realityShortId = DataStore.serverRealityShortId
-        realityFingerprint = DataStore.serverRealityFingerprint
         realityDisableX25519Mlkem768 = DataStore.serverRealityDisableX25519Mlkem768
         allowInsecure = DataStore.serverAllowInsecure
         mtlsCertificate = DataStore.serverMtlsCertificate
@@ -116,7 +115,6 @@ class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
     lateinit var echQueryName: EditTextPreference
     lateinit var realityPublicKey: EditTextPreference
     lateinit var realityShortId: EditTextPreference
-    lateinit var realityFingerprint: ListPreference
     lateinit var realityDisableX25519Mlkem768: SwitchPreference
 
     override fun PreferenceFragmentCompat.createPreferences(
@@ -164,13 +162,15 @@ class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
         serverNameToVerify = findPreference(Key.SERVER_SERVER_NAME_TO_VERIFY)!!
         realityPublicKey = findPreference(Key.SERVER_REALITY_PUBLIC_KEY)!!
         realityShortId = findPreference(Key.SERVER_REALITY_SHORT_ID)!!
-        realityFingerprint = findPreference(Key.SERVER_REALITY_FINGERPRINT)!!
         realityDisableX25519Mlkem768 = findPreference(Key.SERVER_REALITY_DISABLE_X25519MLKEM768)!!
         password.apply {
             summaryProvider = PasswordSummaryProvider
         }
         realityPublicKey.apply {
             summaryProvider = PasswordSummaryProvider
+        }
+        findPreference<SimpleMenuPreference>(Key.SERVER_UTLS_FINGERPRINT)!!.apply {
+            summaryProvider = UTLSFingerprintSummaryProvider
         }
 
         val tlev = resources.getStringArray(R.array.transport_layer_encryption_value)
@@ -201,8 +201,7 @@ class AnyTLSSettingsActivity: ProfileSettingsActivity<AnyTLSBean>() {
         echQueryName.isVisible = security == "tls"
         realityPublicKey.isVisible = security == "reality"
         realityShortId.isVisible = security == "reality"
-        utlsFingerprint.isVisible = security == "tls"
-        realityFingerprint.isVisible = security == "reality"
+        utlsFingerprint.isVisible = security == "tls" || security == "reality"
         realityDisableX25519Mlkem768.isVisible = security == "reality"
     }
 

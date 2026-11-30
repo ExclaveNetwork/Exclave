@@ -355,7 +355,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var serverRealityPublicKey by profileCacheStore.string(Key.SERVER_REALITY_PUBLIC_KEY)
     var serverRealityShortId by profileCacheStore.string(Key.SERVER_REALITY_SHORT_ID)
     var serverRealityMldsa65Verify by profileCacheStore.string(Key.SERVER_REALITY_MLDSA65_VERIFY)
-    var serverRealityFingerprint by profileCacheStore.string(Key.SERVER_REALITY_FINGERPRINT)
     var serverRealityDisableX25519Mlkem768 by profileCacheStore.boolean(Key.SERVER_REALITY_DISABLE_X25519MLKEM768)
     var serverGrpcServiceNameCompat by profileCacheStore.boolean(Key.SERVER_GRPC_SERVICE_NAME_COMPAT)
     var serverGrpcMultiMode by profileCacheStore.boolean(Key.SERVER_GRPC_MULTI_MODE)
@@ -532,8 +531,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var tunIPv6RouteAddress by configurationStore.string(ExperimentalFlags.tunIPv6RouteAddress.name)
     var discardIPv6BasedOnNetwork by configurationStore.boolean(ExperimentalFlags.discardIPv6BasedOnNetwork.name)
     var tunBlockedUIDsOrPackageNames by configurationStore.string(ExperimentalFlags.tunBlockedUIDsOrPackageNames.name)
-    var overrideUTLSFingerprintForTLS by configurationStore.string(ExperimentalFlags.overrideUTLSFingerprintForTLS.name)
-    var overrideUTLSFingerprintForREALITY by configurationStore.string(ExperimentalFlags.overrideUTLSFingerprintForREALITY.name)
     var lookupAsExchange by configurationStore.boolean(ExperimentalFlags.lookupAsExchange.name)
     var directDNSDomainList by configurationStore.string(ExperimentalFlags.directDNSDomainList.name)
     var remoteDNSDomainList by configurationStore.string(ExperimentalFlags.remoteDNSDomainList.name)
@@ -559,8 +556,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
         tunIPv6RouteAddress(false),
         discardIPv6BasedOnNetwork(true),
         tunBlockedUIDsOrPackageNames(false),
-        overrideUTLSFingerprintForTLS(false),
-        overrideUTLSFingerprintForREALITY(false),
         lookupAsExchange(true),
         directDNSDomainList(false),
         remoteDNSDomainList(false),

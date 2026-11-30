@@ -30,6 +30,7 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.fmt.trusttunnel.TrustTunnelBean
 import io.nekohasekai.sagernet.ktx.unwrapIDN
+import io.nekohasekai.sagernet.widget.SimpleMenuPreference
 
 class TrustTunnelSettingsActivity : ProfileSettingsActivity<TrustTunnelBean>() {
 
@@ -89,6 +90,9 @@ class TrustTunnelSettingsActivity : ProfileSettingsActivity<TrustTunnelBean>() {
         }
         findPreference<EditTextPreference>(Key.SERVER_PASSWORD)!!.apply {
             summaryProvider = PasswordSummaryProvider
+        }
+        findPreference<SimpleMenuPreference>(Key.SERVER_UTLS_FINGERPRINT)!!.apply {
+            summaryProvider = UTLSFingerprintSummaryProvider
         }
         val utlsFingerprint = findPreference<ListPreference>(Key.SERVER_UTLS_FINGERPRINT)!!
         val protocol = findPreference<ListPreference>(Key.SERVER_PROTOCOL)!!

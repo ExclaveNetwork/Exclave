@@ -405,7 +405,6 @@
     <string name="tuic_zero_rtt_handshake">0-RTT கைகுலுக்கல்</string>
     <string name="reality_public_key">ரியாலிட்டி பொது விசை</string>
     <string name="reality_short_id">ரியாலிட்டி சார்ட் அடையாளம்</string>
-    <string name="reality_fingerprint">ரியாலிட்டி uTLS கைரேகை</string>
     <string name="wireguard_reserved">ஒதுக்கப்பட்டது</string>
     <string name="bootstrap_dns">தொடக்கவார் டிஎன்எச்</string>
     <string name="use_local_dns_as_bootstrap_dns">கணினி DNS ஐ பூட்ச்டார்ப் DNS ஆகப் பயன்படுத்தவும்</string>

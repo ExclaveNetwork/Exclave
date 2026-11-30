@@ -423,7 +423,6 @@
     <string name="tuic_zero_rtt_handshake">Navázání spojení 0-RTT</string>
     <string name="reality_public_key">Veřejný klíč REALITY</string>
     <string name="reality_short_id">Krátké ID REALITY</string>
-    <string name="reality_fingerprint">Otisk uTLS pro REALITY</string>
     <string name="wireguard_reserved">Vyhrazené</string>
     <string name="bootstrap_dns">Bootstrap DNS</string>
     <string name="use_local_dns_as_bootstrap_dns">Použít systémové DNS jako Bootstrap DNS</string>

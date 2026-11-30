@@ -59,6 +59,7 @@ import io.nekohasekai.sagernet.ktx.runOnMainDispatcher
 import io.nekohasekai.sagernet.ktx.showAllowingStateLoss
 import io.nekohasekai.sagernet.ktx.unwrapIDN
 import io.nekohasekai.sagernet.widget.NonBlackEditTextPreference
+import io.nekohasekai.sagernet.widget.SimpleMenuPreference
 import kotlinx.coroutines.launch
 
 abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV2RayBean>(),
@@ -144,7 +145,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         DataStore.serverRealityPublicKey = realityPublicKey
         DataStore.serverRealityShortId = realityShortId
         DataStore.serverRealityMldsa65Verify = realityMldsa65Verify
-        DataStore.serverRealityFingerprint = realityFingerprint
         DataStore.serverRealityDisableX25519Mlkem768 = realityDisableX25519Mlkem768
 
         DataStore.serverGrpcServiceNameCompat = grpcServiceNameCompat
@@ -257,7 +257,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         realityPublicKey = DataStore.serverRealityPublicKey
         realityShortId = DataStore.serverRealityShortId
         realityMldsa65Verify = DataStore.serverRealityMldsa65Verify
-        realityFingerprint = DataStore.serverRealityFingerprint
         realityDisableX25519Mlkem768 = DataStore.serverRealityDisableX25519Mlkem768
 
         grpcServiceNameCompat = DataStore.serverGrpcServiceNameCompat
@@ -323,7 +322,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     lateinit var realityPublicKey: EditTextPreference
     lateinit var realityShortId: EditTextPreference
     lateinit var realityMldsa65Verify: EditTextPreference
-    lateinit var realityFingerprint: ListPreference
     lateinit var realityDisableX25519Mlkem768: SwitchPreference
 
     lateinit var packetEncoding: ListPreference
@@ -397,6 +395,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         xtlsFlow = findPreference(Key.SERVER_FLOW)!!
         alterId = findPreference(Key.SERVER_ALTER_ID)!!
         utlsFingerprint = findPreference(Key.SERVER_UTLS_FINGERPRINT)!!
+        utlsFingerprint.summaryProvider = UTLSFingerprintSummaryProvider
         mtlsCertificate = findPreference(Key.SERVER_MTLS_CERTIFICATE)!!
         mtlsCertificatePrivateKey = findPreference(Key.SERVER_MTLS_CERTIFICATE_PRIVATE_KEY)!!
         echEnabled = findPreference(Key.SERVER_ECH_ENABLED)!!
@@ -419,7 +418,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         realityPublicKey = findPreference(Key.SERVER_REALITY_PUBLIC_KEY)!!
         realityShortId = findPreference(Key.SERVER_REALITY_SHORT_ID)!!
         realityMldsa65Verify = findPreference(Key.SERVER_REALITY_MLDSA65_VERIFY)!!
-        realityFingerprint = findPreference(Key.SERVER_REALITY_FINGERPRINT)!!
         realityDisableX25519Mlkem768 = findPreference(Key.SERVER_REALITY_DISABLE_X25519MLKEM768)!!
         realityDisableX25519Mlkem768.summary = if (DataStore.realityDisableX25519Mlkem768) {
             getString(R.string.option_globally_enabled)
@@ -842,9 +840,10 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         if (network == "splithttp") {
             utlsFingerprint.isVisible = !isSplitHTTP3
         } else {
-            utlsFingerprint.isVisible = security == "tls" && (network == "tcp" || network == "ws"
+            utlsFingerprint.isVisible = (security == "reality") || (security == "tls" &&
+                    (network == "tcp" || network == "ws"
                     || network == "http" || network == "meek" || network == "httpupgrade"
-                    || network == "grpc" || network == "mekya")
+                    || network == "grpc" || network == "mekya"))
         }
         mtlsCertificate.isVisible = security == "tls"
         mtlsCertificatePrivateKey.isVisible = security == "tls"
@@ -852,7 +851,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         echConfigList.isVisible = security == "tls"
         echQueryName.isVisible = security == "tls"
         serverNameToVerify.isVisible = security == "tls"
-        realityFingerprint.isVisible = security == "reality"
         realityDisableX25519Mlkem768.isVisible = security == "reality"
 
         splithttpChromeParrot.isVisible = isSplitHTTP3

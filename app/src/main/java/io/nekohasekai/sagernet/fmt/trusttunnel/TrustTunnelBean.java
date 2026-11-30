@@ -73,7 +73,7 @@ public class TrustTunnelBean extends AbstractBean {
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(3);
+        output.writeInt(4);
         super.serialize(output);
         output.writeString(protocol);
         output.writeString(username);
@@ -107,7 +107,11 @@ public class TrustTunnelBean extends AbstractBean {
         sni = input.readString();
         certificate = input.readString();
         if (protocol.equals("https")) {
-            utlsFingerprint = input.readString();
+            if (version <= 3) {
+                utlsFingerprint = input.readString().replace("hello", "");
+            } else {
+                utlsFingerprint = input.readString();
+            }
         } else {
             input.readString();
             utlsFingerprint = "";

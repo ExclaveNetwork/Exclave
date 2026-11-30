@@ -79,7 +79,7 @@ public class MASQUEBean extends AbstractBean {
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(2);
+        output.writeInt(3);
         super.serialize(output);
         output.writeString(username);
         output.writeString(password);
@@ -126,7 +126,11 @@ public class MASQUEBean extends AbstractBean {
         pinnedPeerCertificatePublicKeySha256 = input.readString();
         pinnedPeerCertificateSha256 = input.readString();
         allowInsecure = input.readBoolean();
-        utlsFingerprint = input.readString();
+        if (version <= 2) {
+            utlsFingerprint = input.readString().replace("hello", "");
+        } else {
+            utlsFingerprint = input.readString();
+        }
         echConfigList = input.readString();
         mtlsCertificate = input.readString();
         mtlsCertificatePrivateKey = input.readString();

@@ -56,7 +56,7 @@
             app:title="@string/certificates"
             app:useSimpleSummaryProvider="true" />
         <io.nekohasekai.sagernet.widget.SimpleMenuPreference
-            app:entries="@array/utls_entry"
+            app:entries="@array/utls_value"
             app:entryValues="@array/utls_value"
             app:icon="@drawable/ic_baseline_fingerprint_24"
             app:key="serverUTLSFingerprint"

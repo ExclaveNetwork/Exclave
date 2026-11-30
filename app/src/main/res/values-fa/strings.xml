@@ -434,7 +434,6 @@
     <string name="tuic_zero_rtt_handshake">دست‌دهی 0‑RTT</string>
     <string name="reality_public_key">کلید عمومی REALITY</string>
     <string name="reality_short_id">شناسه‌ی کوتاه REALITY</string>
-    <string name="reality_fingerprint">اثر انگشت uTLS در REALITY</string>
     <string name="wireguard_reserved">فیلد رزرو‌شده</string>
     <string name="bootstrap_dns">DNS راه‌انداز (Bootstrap DNS)</string>
     <string name="use_local_dns_as_bootstrap_dns">استفاده از DNS سیستم به‌عنوان DNS راه‌اندازی فیلترشکن</string>

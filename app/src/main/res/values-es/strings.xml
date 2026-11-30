@@ -413,7 +413,6 @@
     <string name="use_local_dns_as_bootstrap_dns">Usar DNS del sistema como DNS de arranque</string>
     <string name="update_subscription">Actualizar suscripción</string>
     <string name="enable_fragment_for_direct">Activar también fragmentación para directo</string>
-    <string name="reality_fingerprint">Huella digital uTLS REALITY</string>
     <string name="action_flash_off">Apagar flash</string>
     <string name="action_flash_on">Encender flash</string>
     <string name="action_camera_switch">Cambiar cámara</string>

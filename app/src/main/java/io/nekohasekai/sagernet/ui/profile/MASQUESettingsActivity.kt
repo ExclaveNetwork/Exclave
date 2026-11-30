@@ -32,6 +32,7 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.fmt.masque.MASQUEBean
 import io.nekohasekai.sagernet.ktx.unwrapIDN
+import io.nekohasekai.sagernet.widget.SimpleMenuPreference
 
 class MASQUESettingsActivity: ProfileSettingsActivity<MASQUEBean>() {
 
@@ -118,6 +119,9 @@ class MASQUESettingsActivity: ProfileSettingsActivity<MASQUEBean>() {
         }
         findPreference<EditTextPreference>(Key.SERVER_MASQUE_MTU)!!.apply {
             setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+        findPreference<SimpleMenuPreference>(Key.SERVER_UTLS_FINGERPRINT)!!.apply {
+            summaryProvider = UTLSFingerprintSummaryProvider
         }
         http3 = findPreference(Key.SERVER_MASQUE_HTTP3)!!
         securityCategory = findPreference(Key.SERVER_SECURITY_CATEGORY)!!

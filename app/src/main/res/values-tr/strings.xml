@@ -428,7 +428,6 @@
     <string name="tuic_zero_rtt_handshake">0-RTT el sıkışma</string>
     <string name="reality_public_key">REALITY genel anahtarı</string>
     <string name="reality_short_id">REALITY Kısa ID</string>
-    <string name="reality_fingerprint">REALITY uTLS parmakizi</string>
     <string name="wireguard_reserved">Ayrılmış</string>
     <string name="bootstrap_dns">Önyükleme DNS\'si</string>
     <string name="use_local_dns_as_bootstrap_dns">Sistem DNS\'ini Bootstrap DNS olarak kullan</string>
