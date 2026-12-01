@@ -43,6 +43,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.nekohasekai.sagernet.*
 import io.nekohasekai.sagernet.Key.MODE_VPN
 import io.nekohasekai.sagernet.database.DataStore
+import io.nekohasekai.sagernet.database.DataStore.configureExperimentalFlags
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.ktx.*
 import io.nekohasekai.sagernet.tasker.TaskerActivity
@@ -686,7 +687,14 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
 
         findPreference<EditTextPreference>(Key.EXPERIMENTAL_FLAGS)!!.apply {
             isVisible = DataStore.enableDebug
-            onPreferenceChangeListener = restartListener
+            setOnPreferenceChangeListener { _, newValue ->
+                newValue as String
+                runOnDefaultDispatcher {
+                    configureExperimentalFlags(newValue)
+                }
+                needRestart()
+                true
+            }
         }
     }
 
