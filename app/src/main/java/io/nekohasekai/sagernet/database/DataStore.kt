@@ -598,11 +598,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     override fun onPreferenceDataStoreChanged(store: PreferenceDataStore, key: String) {
         when (key) {
             Key.PROFILE_ID -> {}
-            Key.DISABLE_TOGGLE_SHORTCUT -> {
-                runOnDefaultDispatcher {
-                    SagerNet.setDynamicShortcuts(app)
-                }
-            }
         }
     }
 }

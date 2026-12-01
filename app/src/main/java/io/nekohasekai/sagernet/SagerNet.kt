@@ -371,7 +371,7 @@ class SagerNet : Application(),
         fun stopService() =
             application.sendBroadcast(Intent(Action.CLOSE).setPackage(application.packageName))
 
-        fun setDynamicShortcuts(context: Context) {
+        fun setDynamicShortcuts(context: Context, disableToggleShortcut: Boolean) {
             /**
              * Publish the shortcuts as dynamic shortcuts instead of declaring it in
              * shortcuts.xml. The system forcibly adds FLAG_ACTIVITY_NEW_TASK, FLAG_ACTIVITY_CLEAR_TASK
@@ -381,7 +381,7 @@ class SagerNet : Application(),
              * Publish the shortcuts as dynamic shortcuts to avoid hardcoding targetPackage too.
              */
             try {
-                val shortcuts = if (DataStore.disableToggleShortcut) {
+                val shortcuts = if (disableToggleShortcut) {
                     listOf(ScannerActivity.buildShortcut(context))
                 } else {
                     listOf(

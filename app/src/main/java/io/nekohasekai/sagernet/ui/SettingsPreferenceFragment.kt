@@ -634,7 +634,9 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
                 runOnDefaultDispatcher {
                     if (QuickToggleShortcut.enabled) {
                         QuickToggleShortcut.enabled = false
-                        SagerNet.setDynamicShortcuts(requireContext())
+                        SagerNet.setDynamicShortcuts(requireContext(),
+                            disableToggleShortcut = true
+                        )
                     }
                 }
             }
@@ -642,6 +644,9 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
                 newValue as Boolean
                 runOnDefaultDispatcher {
                     QuickToggleShortcut.enabled = !newValue
+                    SagerNet.setDynamicShortcuts(requireContext(),
+                        disableToggleShortcut = newValue
+                    )
                 }
                 true
             }

@@ -87,7 +87,7 @@ class MainActivity : ThemedActivity(),
         super.onCreate(savedInstanceState)
 
         runOnDefaultDispatcher {
-            SagerNet.setDynamicShortcuts(this@MainActivity)
+            SagerNet.setDynamicShortcuts(this@MainActivity, DataStore.disableToggleShortcut)
         }
 
         binding = LayoutMainBinding.inflate(layoutInflater)
