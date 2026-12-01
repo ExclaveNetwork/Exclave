@@ -140,7 +140,6 @@ public class AnyTLSBean extends AbstractBean {
         } else {
             utlsFingerprint = input.readString();
         }
-        utlsFingerprint = input.readString();
         echConfigList = input.readString();
         if (version <= 4 && !echConfigList.isEmpty()) {
             echEnabled = true;
@@ -151,15 +150,18 @@ public class AnyTLSBean extends AbstractBean {
         realityPublicKey = input.readString();
         realityShortId = input.readString();
         if (version <= 8) {
-            utlsFingerprint = input.readString().replace("hello", "");
-            if (utlsFingerprint.equals("chrome") || utlsFingerprint.equals("firefox") ||
-                    utlsFingerprint.equals("safari") || utlsFingerprint.equals("ios") ||
-                    utlsFingerprint.equals("edge") || utlsFingerprint.equals("360") ||
-                    utlsFingerprint.equals("qq") || utlsFingerprint.equals("android")) {
-                utlsFingerprint += "_auto";
-            }
-            if (utlsFingerprint.equals("random")) {
-                utlsFingerprint = "";
+            String fingerprint = input.readString().replace("hello", "");
+            if (security.equals("reality")) {
+                if (fingerprint.equals("chrome") || fingerprint.equals("firefox") ||
+                        fingerprint.equals("safari") || fingerprint.equals("ios") ||
+                        fingerprint.equals("edge") || fingerprint.equals("360") ||
+                        fingerprint.equals("qq") || fingerprint.equals("android")) {
+                    fingerprint += "_auto";
+                }
+                if (fingerprint.equals("random")) {
+                    fingerprint = "";
+                }
+                utlsFingerprint = fingerprint;
             }
         }
         if (version >= 1) {
