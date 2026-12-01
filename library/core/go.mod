@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261130220710-266cb0f1b31b
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261201061312-8d7866a7daf1
 
 require (
 	filippo.io/age v1.3.2 // indirect

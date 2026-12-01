@@ -537,6 +537,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var enableProfileBackup by configurationStore.boolean(ExperimentalFlags.enableProfileBackup.name)
     var setNavigationBarColor by configurationStore.boolean(ExperimentalFlags.setNavigationBarColor.name)
     var disableShadowsocksPluginConfigActivity by configurationStore.boolean(ExperimentalFlags.disableShadowsocksPluginConfigActivity.name)
+    var unifiedDelay by configurationStore.boolean(ExperimentalFlags.unifiedDelay.name)
 
     enum class ExperimentalFlags(val isBoolean: Boolean) {
         singuot(true),
@@ -562,6 +563,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
         enableProfileBackup(true),
         setNavigationBarColor(true),
         disableShadowsocksPluginConfigActivity(true),
+        unifiedDelay(true),
     }
 
     fun configureExperimentalFlags(str: String) {

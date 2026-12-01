@@ -23,6 +23,7 @@ import android.net.Network
 import io.nekohasekai.sagernet.bg.GuardedProcessPool
 import io.nekohasekai.sagernet.bg.LocalResolver
 import io.nekohasekai.sagernet.bg.proto.V2RayInstance
+import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.database.ProxyEntity
 import io.nekohasekai.sagernet.fmt.buildV2RayConfig
 import io.nekohasekai.sagernet.ktx.Logs
@@ -53,7 +54,9 @@ class V2RayTestInstance(profile: ProxyEntity, val link: String, val timeout: Int
                     if (pluginConfigs.isNotEmpty()) {
                         delay(500L)
                     }
-                    c.tryResume(Libexclavecore.urlTest(v2rayPoint, "", link, timeout))
+                    c.tryResume(Libexclavecore.urlTest(v2rayPoint, "", link,
+                        timeout, DataStore.unifiedDelay
+                    ))
                 } catch (e: Exception) {
                     c.tryResumeWithException(e)
                 }
