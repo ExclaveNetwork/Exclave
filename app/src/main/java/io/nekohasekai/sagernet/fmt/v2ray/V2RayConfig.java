@@ -937,10 +937,11 @@ public class V2RayConfig {
         public String password;
         public String privateKey;
         public String privateKeyPassphrase;
-        public String publicKey;
+        public String hostKey;
+        public List<String> hostKeyAlgorithms;
+        public Boolean skipHostKeyVerification;
         public Integer userLevel;
         public String clientVersion;
-        public List<String> hostKeyAlgorithms;
         public Integer keepaliveInterval;
 
     }

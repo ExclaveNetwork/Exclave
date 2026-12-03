@@ -21,7 +21,6 @@ package io.nekohasekai.sagernet.ui.profile
 
 import android.os.Bundle
 import androidx.preference.EditTextPreference
-import androidx.preference.ListPreference
 import androidx.preference.PreferenceFragmentCompat
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
@@ -39,11 +38,11 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         DataStore.serverAddress = serverAddress
         DataStore.serverPort = serverPort
         DataStore.serverUsername = username
-        DataStore.serverAuthType = authType
         DataStore.serverPassword = password
         DataStore.serverPrivateKey = privateKey
         DataStore.serverPassword1 = privateKeyPassphrase
-        DataStore.serverCertificates = publicKey
+        DataStore.serverCertificates = hostKey
+        DataStore.serverSSHSkipHostKeyVerification = skipHostKeyVerification
         DataStore.serverSSHKeepaliveInterval = keepaliveInterval
     }
 
@@ -52,19 +51,11 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         serverAddress = DataStore.serverAddress.unwrapIDN()
         serverPort = DataStore.serverPort
         username = DataStore.serverUsername
-        authType = DataStore.serverAuthType
-        when (authType) {
-            SSHBean.AUTH_TYPE_NONE -> {
-            }
-            SSHBean.AUTH_TYPE_PASSWORD -> {
-                password = DataStore.serverPassword
-            }
-            SSHBean.AUTH_TYPE_PUBLIC_KEY -> {
-                privateKey = DataStore.serverPrivateKey
-                privateKeyPassphrase = DataStore.serverPassword1
-            }
-        }
-        publicKey = DataStore.serverCertificates
+        password = DataStore.serverPassword
+        privateKey = DataStore.serverPrivateKey
+        privateKeyPassphrase = DataStore.serverPassword1
+        hostKey = DataStore.serverCertificates
+        skipHostKeyVerification = DataStore.serverSSHSkipHostKeyVerification
         keepaliveInterval = DataStore.serverSSHKeepaliveInterval
     }
 
@@ -76,28 +67,17 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         findPreference<EditTextPreference>(Key.SERVER_PORT)!!.apply {
             setOnBindEditTextListener(EditTextPreferenceModifiers.Port)
         }
-        val password = findPreference<EditTextPreference>(Key.SERVER_PASSWORD)!!.apply {
+        findPreference<EditTextPreference>(Key.SERVER_PASSWORD)!!.apply {
             summaryProvider = PasswordSummaryProvider
         }
-        val privateKey = findPreference<EditTextPreference>(Key.SERVER_PRIVATE_KEY)!!.apply {
+        findPreference<EditTextPreference>(Key.SERVER_PRIVATE_KEY)!!.apply {
             summaryProvider = PasswordSummaryProvider
         }
-        val privateKeyPassphrase = findPreference<EditTextPreference>(Key.SERVER_PASSWORD1)!!.apply {
+        findPreference<EditTextPreference>(Key.SERVER_PASSWORD1)!!.apply {
             summaryProvider = PasswordSummaryProvider
         }
         findPreference<EditTextPreference>(Key.SERVER_SSH_KEEPALIVE_INTERVAL)!!.apply {
             setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
-        }
-        val authType = findPreference<ListPreference>(Key.SERVER_AUTH_TYPE)!!
-        fun updateAuthType(type: Int = DataStore.serverAuthType) {
-            password.isVisible = type == SSHBean.AUTH_TYPE_PASSWORD
-            privateKey.isVisible = type == SSHBean.AUTH_TYPE_PUBLIC_KEY
-            privateKeyPassphrase.isVisible = type == SSHBean.AUTH_TYPE_PUBLIC_KEY
-        }
-        updateAuthType()
-        authType.setOnPreferenceChangeListener { _, newValue ->
-            updateAuthType((newValue as String).toInt())
-            true
         }
     }
 

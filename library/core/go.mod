@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261201061312-8d7866a7daf1
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261203192116-6050c4d1908b
 
 require (
 	filippo.io/age v1.3.2 // indirect
@@ -15,7 +15,7 @@ require (
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
 	github.com/enfein/mieru/v3 v3.40.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261130220545-eef8487acdbb // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261203191233-d756e4c04a61 // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.0-1 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.0-1 // indirect

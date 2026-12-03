@@ -699,27 +699,33 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                     // https://github.com/SagerNet/sing-box/blob/5f739c4e66163ce88dbf75456e698c191d7069a6/protocol/ssh/outbound.go#L71
                     username = "root"
                 }
-                if (outbound.getString("password")?.isNotEmpty() == true) {
-                    authType = SSHBean.AUTH_TYPE_PASSWORD
-                    outbound.getString("password")?.also {
-                        password = it
-                    }
+                outbound.getString("password")?.also {
+                    password = it
                 }
-                if (outbound.getString("private_key")?.isNotEmpty() == true) {
-                    authType = SSHBean.AUTH_TYPE_PUBLIC_KEY
-                    outbound.getStringArray("private_key")?.also {
-                        privateKey = it.joinToString("\n")
-                    } ?: outbound.getString("private_key")?.also {
-                        privateKey = it
-                    }
-                    outbound.getString("private_key_passphrase")?.also {
-                        privateKeyPassphrase = it
-                    }
+                outbound.getStringArray("private_key")?.also {
+                    privateKey = it.joinToString("\n")
+                } ?: outbound.getString("private_key")?.also {
+                    privateKey = it
                 }
-                outbound.getStringArray("host_key")?.also {
-                    publicKey = it.joinToString("\n")
+                outbound.getString("private_key_passphrase")?.also {
+                    privateKeyPassphrase = it
+                }
+                outbound.getStringArray("host_key")?.also { keys ->
+                    val hostKeys = mutableListOf<String>()
+                    keys.forEach {
+                        try {
+                            hostKeys.add(Libexclavecore.parseSSHAuthorizedKey(it.toByteArray()).string)
+                        } catch (_: Exception) {}
+                    }
+                    if (hostKeys.isNotEmpty()) {
+                        hostKey = hostKeys.joinToString("\n")
+                    }
                 } ?: outbound.getString("host_key")?.also {
-                    publicKey = it
+                    try {
+                        hostKey = Libexclavecore.parseSSHAuthorizedKey(it.toByteArray()).string
+                    } catch (_: Exception) {}
+                } ?: {
+                    skipHostKeyVerification = true
                 }
             }
             return listOf(sshBean)

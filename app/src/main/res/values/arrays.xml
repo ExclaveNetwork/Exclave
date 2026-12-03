@@ -509,12 +509,6 @@
         <item>@string/group_order_by_delay</item>
     </string-array>
 
-    <string-array name="ssh_auth_type">
-        <item>@string/ssh_auth_type_none</item>
-        <item>@string/password</item>
-        <item>@string/ssh_public_key</item>
-    </string-array>
-
     <string-array name="tun_implementation">
         <item>gVisor</item>
         <item>System</item>

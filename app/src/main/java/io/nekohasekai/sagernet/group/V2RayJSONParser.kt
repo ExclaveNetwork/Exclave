@@ -1252,18 +1252,23 @@ fun parseV2RayOutbound(outbound: JsonObject): List<AbstractBean> {
                     sshBean.username = it
                 }
                 settings.getString("publicKey")?.also {
-                    sshBean.publicKey = it
+                    // old exclave-core compatibility
+                    sshBean.hostKey = it
+                }
+                settings.getString("hostKey")?.also {
+                    sshBean.hostKey = it
+                }
+                settings.getBoolean("skipHostKeyVerification")?.also {
+                    sshBean.skipHostKeyVerification = it
                 }
                 settings.getString("password")?.also {
-                    sshBean.authType = SSHBean.AUTH_TYPE_PASSWORD
                     sshBean.password = it
                 }
                 settings.getString("privateKey")?.also {
-                    sshBean.authType = SSHBean.AUTH_TYPE_PUBLIC_KEY
                     sshBean.privateKey = it
-                    settings.getString("privateKeyPassphrase")?.also { privateKeyPassphrase ->
-                        sshBean.privateKeyPassphrase = privateKeyPassphrase
-                    }
+                }
+                settings.getString("privateKeyPassphrase")?.also {
+                    sshBean.privateKeyPassphrase = it
                 }
             }
             return listOf(sshBean)

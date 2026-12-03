@@ -24,15 +24,6 @@
             app:title="@string/username"
             app:useSimpleSummaryProvider="true" />
 
-        <io.nekohasekai.sagernet.widget.SimpleMenuPreference
-            app:entries="@array/ssh_auth_type"
-            app:entryValues="@array/int_array_3"
-            app:icon="@drawable/ic_baseline_compare_arrows_24"
-            app:key="serverAuthType"
-            app:singleLineTitle="false"
-            app:title="@string/hysteria_auth_type"
-            app:useSimpleSummaryProvider="true" />
-
         <EditTextPreference
             app:dialogLayout="@layout/layout_password_dialog"
             app:icon="@drawable/ic_settings_password"
@@ -59,6 +50,11 @@
             app:key="serverCertificates"
             app:title="@string/ssh_host_key"
             app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreference
+            app:icon="@drawable/ic_notification_enhanced_encryption"
+            app:key="serverSSHSkipHostKeyVerification"
+            app:title="@string/ssh_skip_host_key_verification" />
 
         <EditTextPreference
             app:icon="@drawable/ic_baseline_cached"

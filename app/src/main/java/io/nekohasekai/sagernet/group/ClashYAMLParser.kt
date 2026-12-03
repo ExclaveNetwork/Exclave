@@ -609,16 +609,22 @@ fun parseClashProxy(proxy: Map<String, Any?>): List<AbstractBean> {
                 serverAddress = proxy.getString("server") ?: return listOf()
                 serverPort = proxy.getInt("port")?.takeIf { it > 0 } ?: return listOf()
                 username = proxy.getString("username")
-                proxy.getString("password")?.also {
-                    password = it
-                    authType = SSHBean.AUTH_TYPE_PASSWORD
+                password = proxy.getString("password")
+                privateKey = proxy.getString("private-key")?.takeIf { it.contains("PRIVATE KEY") }
+                privateKeyPassphrase = proxy.getString("private-key-passphrase")
+                proxy.getStringArray("host-key")?.also { keys ->
+                    val hostKeys = mutableListOf<String>()
+                    keys.forEach {
+                        try {
+                            hostKeys.add(Libexclavecore.parseSSHAuthorizedKey(it.toByteArray()).string)
+                        } catch (_: Exception) {}
+                    }
+                    if (hostKeys.isNotEmpty()) {
+                        hostKey = hostKeys.joinToString("\n")
+                    }
+                } ?: {
+                    skipHostKeyVerification = true
                 }
-                proxy.getString("private-key")?.takeIf { it.contains("PRIVATE KEY") }?.also {
-                    privateKey = it
-                    privateKeyPassphrase = proxy.getString("private-key-passphrase")
-                    authType = SSHBean.AUTH_TYPE_PUBLIC_KEY
-                }
-                publicKey = proxy.getStringArray("host-key")?.joinToString("\n")
                 name = proxy.getString("name")
             })
         }

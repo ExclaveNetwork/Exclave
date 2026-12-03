@@ -27,55 +27,42 @@ import org.jetbrains.annotations.NotNull;
 
 import io.nekohasekai.sagernet.fmt.AbstractBean;
 import io.nekohasekai.sagernet.fmt.KryoConverters;
+import io.nekohasekai.sagernet.ktx.NetsKt;
 import libexclavecore.Libexclavecore;
 
 public class SSHBean extends AbstractBean {
 
-    public static final int AUTH_TYPE_NONE = 0;
-    public static final int AUTH_TYPE_PASSWORD = 1;
-    public static final int AUTH_TYPE_PUBLIC_KEY = 2;
-
     public String username;
-    public Integer authType;
     public String password;
     public String privateKey;
     public String privateKeyPassphrase;
-    public String publicKey;
+    public String hostKey;
+    public Boolean skipHostKeyVerification;
     public Integer keepaliveInterval;
 
     @Override
     public void initializeDefaultValues() {
         if (serverPort == null) serverPort = 22;
-
         super.initializeDefaultValues();
-
         if (username == null) username = "root";
-        if (authType == null) authType = AUTH_TYPE_NONE;
         if (password == null) password = "";
         if (privateKey == null) privateKey = "";
         if (privateKeyPassphrase == null) privateKeyPassphrase = "";
-        if (publicKey == null) publicKey = "";
+        if (hostKey == null) hostKey = "";
+        if (skipHostKeyVerification == null) skipHostKeyVerification = false;
         if (keepaliveInterval == null) keepaliveInterval = 0;
     }
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(1);
+        output.writeInt(2);
         super.serialize(output);
         output.writeString(username);
-        output.writeInt(authType);
-        switch (authType) {
-            case AUTH_TYPE_NONE:
-                break;
-            case AUTH_TYPE_PASSWORD:
-                output.writeString(password);
-                break;
-            case AUTH_TYPE_PUBLIC_KEY:
-                output.writeString(privateKey);
-                output.writeString(privateKeyPassphrase);
-                break;
-        }
-        output.writeString(publicKey);
+        output.writeString(password);
+        output.writeString(privateKey);
+        output.writeString(privateKeyPassphrase);
+        output.writeString(hostKey);
+        output.writeBoolean(skipHostKeyVerification);
         output.writeInt(keepaliveInterval);
     }
 
@@ -84,19 +71,32 @@ public class SSHBean extends AbstractBean {
         int version = input.readInt();
         super.deserialize(input);
         username = input.readString();
-        authType = input.readInt();
-        switch (authType) {
-            case AUTH_TYPE_NONE:
-                break;
-            case AUTH_TYPE_PASSWORD:
-                password = input.readString();
-                break;
-            case AUTH_TYPE_PUBLIC_KEY:
-                privateKey = input.readString();
-                privateKeyPassphrase = input.readString();
-                break;
+        if (version <= 1) {
+            int authType = input.readInt();
+            switch (authType) {
+                case 0: // AUTH_TYPE_NONE
+                    break;
+                case 1: // AUTH_TYPE_PASSWORD
+                    password = input.readString();
+                    break;
+                case 2: // AUTH_TYPE_PUBLIC_KEY
+                    privateKey = input.readString();
+                    privateKeyPassphrase = input.readString();
+                    break;
+            }
+        } else {
+            password = input.readString();
+            privateKey = input.readString();
+            privateKeyPassphrase = input.readString();
         }
-        publicKey = input.readString();
+        hostKey = input.readString();
+        if (version <= 1) {
+            if (hostKey.isEmpty()) {
+                skipHostKeyVerification = true;
+            }
+        } else {
+            skipHostKeyVerification = input.readBoolean();
+        }
         if (version >= 1) {
             keepaliveInterval = input.readInt();
         }
@@ -106,8 +106,8 @@ public class SSHBean extends AbstractBean {
     @Override
     public void applyFeatureSettings(AbstractBean other) {
         if (!(other instanceof SSHBean bean)) return;
-        if (bean.publicKey == null || bean.publicKey.isEmpty() && !publicKey.isEmpty()) {
-            bean.publicKey = publicKey;
+        if (bean.hostKey == null || bean.hostKey.isEmpty() && !hostKey.isEmpty()) {
+            bean.hostKey = hostKey;
         }
         bean.keepaliveInterval = keepaliveInterval;
     }
@@ -137,7 +137,7 @@ public class SSHBean extends AbstractBean {
         if (Libexclavecore.isLoopbackIP(serverAddress) || serverAddress.equals("localhost")) {
             return false;
         }
-        if (!publicKey.isEmpty()) {
+        if (!skipHostKeyVerification) {
             return false;
         }
         return true;
