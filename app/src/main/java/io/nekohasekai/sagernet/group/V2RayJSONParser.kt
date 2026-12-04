@@ -1252,14 +1252,35 @@ fun parseV2RayOutbound(outbound: JsonObject): List<AbstractBean> {
                     sshBean.username = it
                 }
                 settings.getString("publicKey")?.also {
-                    // old exclave-core compatibility
-                    sshBean.hostKey = it
+                    // for old exclave-core compatibility
+                    try {
+                        val hostKeys = mutableListOf<String>()
+                        val keys = Libexclavecore.parseSSHAuthorizedKeys(it.toByteArray())
+                        for (i in 0..<keys.count()) {
+                            hostKeys.add(keys.getStringAt(i))
+                        }
+                        if (hostKeys.isNotEmpty()) {
+                            sshBean.hostKey = hostKeys.joinToString("\n")
+                        }
+                    } catch (_: Exception) {}
+                    if (sshBean.hostKey.isNullOrEmpty()) {
+                        sshBean.skipHostKeyVerification = true
+                    }
                 }
                 settings.getString("hostKey")?.also {
-                    sshBean.hostKey = it
-                }
-                settings.getBoolean("skipHostKeyVerification")?.also {
-                    sshBean.skipHostKeyVerification = it
+                    try {
+                        val hostKeys = mutableListOf<String>()
+                        val keys = Libexclavecore.parseSSHAuthorizedKeys(it.toByteArray())
+                        for (i in 0..<keys.count()) {
+                            hostKeys.add(keys.getStringAt(i))
+                        }
+                        if (hostKeys.isNotEmpty()) {
+                            sshBean.hostKey = hostKeys.joinToString("\n")
+                        }
+                    } catch (_: Exception) {}
+                    if (sshBean.hostKey.isNullOrEmpty()) {
+                        sshBean.skipHostKeyVerification = settings.getBoolean("skipHostKeyVerification") ?: false
+                    }
                 }
                 settings.getString("password")?.also {
                     sshBean.password = it

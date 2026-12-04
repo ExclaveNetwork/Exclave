@@ -622,7 +622,8 @@ fun parseClashProxy(proxy: Map<String, Any?>): List<AbstractBean> {
                     if (hostKeys.isNotEmpty()) {
                         hostKey = hostKeys.joinToString("\n")
                     }
-                } ?: {
+                }
+                if (hostKey.isNullOrEmpty()) {
                     skipHostKeyVerification = true
                 }
                 name = proxy.getString("name")

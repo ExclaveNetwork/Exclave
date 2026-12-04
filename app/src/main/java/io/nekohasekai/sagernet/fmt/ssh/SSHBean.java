@@ -62,7 +62,11 @@ public class SSHBean extends AbstractBean {
         output.writeString(privateKey);
         output.writeString(privateKeyPassphrase);
         output.writeString(hostKey);
-        output.writeBoolean(skipHostKeyVerification);
+        if (!hostKey.isEmpty()) {
+            output.writeBoolean(false);
+        } else {
+            output.writeBoolean(skipHostKeyVerification);
+        }
         output.writeInt(keepaliveInterval);
     }
 
@@ -95,7 +99,12 @@ public class SSHBean extends AbstractBean {
                 skipHostKeyVerification = true;
             }
         } else {
-            skipHostKeyVerification = input.readBoolean();
+            if (!hostKey.isEmpty()) {
+                input.readBoolean();
+                skipHostKeyVerification = false;
+            } else {
+                skipHostKeyVerification = input.readBoolean();
+            }
         }
         if (version >= 1) {
             keepaliveInterval = input.readInt();
@@ -108,6 +117,9 @@ public class SSHBean extends AbstractBean {
         if (!(other instanceof SSHBean bean)) return;
         if (bean.hostKey == null || bean.hostKey.isEmpty() && !hostKey.isEmpty()) {
             bean.hostKey = hostKey;
+            if (!hostKey.isEmpty()) {
+                bean.skipHostKeyVerification = false;
+            }
         }
         bean.keepaliveInterval = keepaliveInterval;
     }

@@ -1349,8 +1349,7 @@ fun buildV2RayConfig(
                                         }
                                         if (bean.hostKey.isNotEmpty()) {
                                             hostKey = bean.hostKey
-                                        }
-                                        if (bean.skipHostKeyVerification) {
+                                        } else if (bean.skipHostKeyVerification) {
                                             skipHostKeyVerification = bean.skipHostKeyVerification
                                         }
                                         if (bean.keepaliveInterval > 0) {

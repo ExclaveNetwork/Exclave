@@ -22,6 +22,7 @@ package io.nekohasekai.sagernet.ui.profile
 import android.os.Bundle
 import androidx.preference.EditTextPreference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreference
 import io.nekohasekai.sagernet.Key
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.DataStore
@@ -42,7 +43,7 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         DataStore.serverPrivateKey = privateKey
         DataStore.serverPassword1 = privateKeyPassphrase
         DataStore.serverCertificates = hostKey
-        DataStore.serverSSHSkipHostKeyVerification = skipHostKeyVerification
+        DataStore.serverSSHSkipHostKeyVerification = hostKey.isEmpty() && skipHostKeyVerification
         DataStore.serverSSHKeepaliveInterval = keepaliveInterval
     }
 
@@ -55,7 +56,7 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         privateKey = DataStore.serverPrivateKey
         privateKeyPassphrase = DataStore.serverPassword1
         hostKey = DataStore.serverCertificates
-        skipHostKeyVerification = DataStore.serverSSHSkipHostKeyVerification
+        skipHostKeyVerification = DataStore.serverCertificates.isEmpty() && DataStore.serverSSHSkipHostKeyVerification
         keepaliveInterval = DataStore.serverSSHKeepaliveInterval
     }
 
@@ -78,6 +79,20 @@ class SSHSettingsActivity : ProfileSettingsActivity<SSHBean>() {
         }
         findPreference<EditTextPreference>(Key.SERVER_SSH_KEEPALIVE_INTERVAL)!!.apply {
             setOnBindEditTextListener(EditTextPreferenceModifiers.Number)
+        }
+        val hostKey = findPreference<EditTextPreference>(Key.SERVER_CERTIFICATES)!!
+        val skipHostKeyVerification = findPreference<SwitchPreference>(Key.SERVER_SSH_SKIP_HOST_KEY_VERIFICATION)!!
+        skipHostKeyVerification.isVisible = hostKey.text.isNullOrEmpty()
+        if (!hostKey.text.isNullOrEmpty()) {
+            skipHostKeyVerification.isChecked = false
+        }
+        hostKey.setOnPreferenceChangeListener { _, newValue ->
+            newValue as String
+            skipHostKeyVerification.isVisible = newValue.isEmpty()
+            if (newValue.isNotEmpty()) {
+                skipHostKeyVerification.isChecked = false
+            }
+            true
         }
     }
 

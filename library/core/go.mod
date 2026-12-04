@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261203192116-6050c4d1908b
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261204071634-2e0d935a5968
 
 require (
 	filippo.io/age v1.3.2 // indirect
@@ -15,13 +15,13 @@ require (
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
 	github.com/enfein/mieru/v3 v3.40.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261203191233-d756e4c04a61 // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261204064401-c1af530436bd // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.0-1 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.0-1 // indirect
-	github.com/exclavenetwork/reality v0.0.0-20261125094517-c9ff566005b7 // indirect
-	github.com/exclavenetwork/sing-juicity v0.3.1 // indirect
-	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261109112126-ace0c2eed158 // indirect
+	github.com/exclavenetwork/reality v0.0.0-20261203145347-47988b7be32a // indirect
+	github.com/exclavenetwork/sing-juicity v0.3.2 // indirect
+	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261204052412-40af9921949a // indirect
 	github.com/gofrs/uuid/v5 v5.5.1 // indirect
 	github.com/golang-collections/go-datastructures v0.0.0-20150211160725-59788d5eb259 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
@@ -39,19 +39,19 @@ require (
 	github.com/metacubex/mlkem v0.1.0 // indirect
 	github.com/metacubex/randv2 v0.2.1-0.20260726125100-81aa96a9b1a5 // indirect
 	github.com/metacubex/utls v1.9.0-alpha.1 // indirect
-	github.com/miekg/dns v1.1.73 // indirect
+	github.com/miekg/dns v1.1.74 // indirect
 	github.com/molecule-man/go-brrr v1.3.1 // indirect
 	github.com/pion/transport/v5 v5.1.6 // indirect
 	github.com/pires/go-proxyproto v0.16.0 // indirect
-	github.com/puzpuzpuz/xsync/v4 v4.5.0 // indirect
+	github.com/puzpuzpuz/xsync/v4 v4.5.1 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.66.0 // indirect
 	github.com/refraction-networking/utls v1.8.3-0.20261118233537-360383f893fb // indirect
 	github.com/riobard/go-bloom v0.0.0-20200614022211-cdc8013cb5b3 // indirect
 	github.com/sagernet/quic-go v0.66.0-sing-box-mod.1 // indirect
-	github.com/sagernet/sing v0.9.7-0.20261130041537-fdbcdfd4788f // indirect
+	github.com/sagernet/sing v0.9.7-0.20261203122118-35ec1cec3f60 // indirect
 	github.com/sagernet/sing-mux v0.3.10-0.20261125130604-6c5b46f55eeb // indirect
-	github.com/sagernet/sing-quic v0.7.2-0.20261130061349-ffca1ff8aeb0 // indirect
+	github.com/sagernet/sing-quic v0.7.2-0.20261204043913-9b628e33ef1b // indirect
 	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261114055504-854fa8eed597 // indirect
 	github.com/sagernet/sing-shadowsocks2 v0.2.2-0.20261130040933-46f0d2cda3d6 // indirect
 	github.com/sagernet/sing-snell v0.0.0-20261130040758-408285b2f496 // indirect

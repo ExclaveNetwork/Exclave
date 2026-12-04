@@ -724,7 +724,8 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                     try {
                         hostKey = Libexclavecore.parseSSHAuthorizedKey(it.toByteArray()).string
                     } catch (_: Exception) {}
-                } ?: {
+                }
+                if (hostKey.isNullOrEmpty()) {
                     skipHostKeyVerification = true
                 }
             }
