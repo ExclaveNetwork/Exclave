@@ -153,7 +153,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                         .addItem(MaterialAboutActionItem.Builder()
                             .icon(R.drawable.ic_baseline_info_24)
                             .text(getString(R.string.version_x, "Go"))
-                            .subText(Libexclavecore.getGoVersion())
+                            .subText(Libexclavecore.getGoVersion() + " (tlsdemote256ecc=0)")
                             .setOnLongClickAction {
                                 AlertDialog.Builder(activityContext).apply {
                                     setView(NestedScrollView(activityContext).apply {
