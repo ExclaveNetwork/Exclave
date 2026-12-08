@@ -120,7 +120,7 @@
     <string name="early_data_header_name">Early data header name</string>
     <string name="extra_headers">Extra headers</string>
     <string name="config_type">Config type</string>
-    <string name="edit_config">Edit Config</string>
+    <string name="edit_config">Edit config</string>
     <!-- feature category -->
     <string name="ipv6">IPv6 route</string>
     <string name="metered">Metered Hint</string>
@@ -146,7 +146,7 @@
     <string name="route_asset_status">Local version: %s</string>
     <string name="route_asset_no_update">Already up-to-date</string>
     <string name="route_asset_updated">Updated</string>
-    <string name="route_not_asset">Not an asset file: excepted .dat, but %s</string>
+    <string name="route_not_asset">Not an asset file: expected .dat, but %s</string>
     <string name="route_opt_bypass_lan">Bypass private addresses</string>
     <string name="domain_strategy">Domain strategy</string>
     <string name="traffic_sniffing">Enable sniffing</string>
@@ -215,11 +215,11 @@
     <string name="action_export">Export</string>
     <string name="action_import">Import from clipboard</string>
     <string name="action_import_file">Import from file</string>
-    <string name="action_export_msg">Successfully export!</string>
+    <string name="action_export_msg">Exported successfully!</string>
     <string name="action_export_err">Failed to export.</string>
-    <string name="action_import_msg">Successfully import!</string>
+    <string name="action_import_msg">Imported successfully!</string>
     <string name="action_import_err">Failed to import.</string>
-    <string name="file_manager_missing">Your device lacks an Android standard file selector, please install one, such as Material Files.</string>
+    <string name="file_manager_missing">Your device lacks a standard Android file picker. Please install one such as Material Files.</string>
     <!-- share -->
     <!-- profile -->
     <string name="profile_config">Profile config</string>
@@ -332,14 +332,14 @@
     <string name="hysteria_upload_mbps">Max upload speed (Mbps)</string>
     <string name="hysteria_download_mbps">Max download speed (Mbps)</string>
     <string name="experimental_settings">Experimental settings</string>
-    <string name="experimental_authenticated_length">Make the length of each payload segment no longer malleable. This experiment requires the server and client use the same version of v2ray-core. More breaking updates on this experiment is expected.</string>
+    <string name="experimental_authenticated_length">Make the length of each payload segment no longer malleable. This experiment requires the server and client to use the same version of v2ray-core. More breaking updates on this experiment are expected.</string>
     <string name="experimental_no_termination_signal">Do not send connection single duplex termination signal for TCP connection when transferred over VMess. This will break some applications.</string>
     <string name="utls_fingerprint">uTLS fingerprint</string>
     <string name="group_order">Sort</string>
     <string name="group_order_origin">By original order</string>
     <string name="group_order_by_name">Alphabetically</string>
     <string name="group_order_by_delay">By latency</string>
-    <string name="plugin_exists_but_on_shit_system">Profile %s requires %s plugin, but your proprietary equipment vendor (usually surveillance capital giants and malware maker) tampered with your Android, making the plugin unusable.</string>
+    <string name="plugin_exists_but_on_shit_system">Profile %s requires %s plugin, but your proprietary equipment vendor (usually surveillance capital giants and malware makers) tampered with your Android, making the plugin unusable.</string>
     <string name="traffic_uplink">%s | %s/s ↑</string>
     <string name="traffic_downlink">%s | %s/s ↓</string>
     <string name="traffic_uplink_total" translatable="false">%s ↑</string>
@@ -359,7 +359,7 @@
     <string name="copy_package_name">Copy package name</string>
     <string name="open_settings">Open in Settings</string>
     <string name="create_rule">Create a rule</string>
-    <string name="copy_success">Successfully copy!</string>
+    <string name="copy_success">Copied successfully!</string>
     <string name="copy_failed">Failed to copy.</string>
     <string name="app_no_launcher">The app has no interface.</string>
     <string name="route_for">Rule for %s</string>
@@ -432,8 +432,8 @@
     <string name="root_ca_system">System</string>
     <string name="packet_encoding">Packet encoding</string>
     <string name="mtu">MTU</string>
-    <string name="experimental_reduced_iv_head_entropy">This is GFWReport\'s proposal for a countermeasure for the random stream like protocol blocking behavior observed on GFW.
-\n\nThis option remap the first 6 bytes of IV to printable characters, it\'s possible for anyone on the privileged network path to identify the protocol when enabled.</string>
+    <string name="experimental_reduced_iv_head_entropy">This is GFWReport\'s proposal for a countermeasure for the random-stream like protocol blocking behavior observed on GFW.
+\n\nThis option remaps the first 6 bytes of IV to printable characters, it\'s possible for anyone on the privileged network path to identify the protocol when enabled.</string>
     <string name="udp_over_tcp">UDP over TCP</string>
     <string name="tuic_udp_relay_mode">UDP relay mode</string>
     <string name="congestion_control">Congestion control</string>
@@ -523,7 +523,7 @@
     <string name="reality_breaking_change_summary">Be compatible with REALITY servers that do not support this breaking change. This is a temporary option and will be removed in the future.</string>
     <string name="anytls_idle_session_check_interval">Idle session check interval (s)</string>
     <string name="anytls_idle_session_timeout">Idle session timeout (s)</string>
-    <string name="anytls_min_idle_session">Minimal idle sessions</string>
+    <string name="anytls_min_idle_session">Minimum idle sessions</string>
     <string name="fileSizeSuffix" translatable="false">%1$s %2$s</string>
     <string name="use_iec_unit">Use binary prefixes</string>
     <string name="use_iec_unit_sum">Use binary prefixes (1 KiB = 1024 bytes) rather than decimal prefixes (1 kB = 1000 bytes).</string>
