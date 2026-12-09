@@ -251,7 +251,7 @@
     <string name="traffic_sniffing">Включить анализ трафика</string>
     <string name="domain_strategy">Стратегия разрешения доменов</string>
     <string name="route_opt_bypass_lan">Обход LAN</string>
-    <string name="route_not_asset">Не файл ресурса: ожидался .dat, а не %s</string>
+    <string name="route_not_asset">Не является файлом ресурсов: ожидался .dat, а не %s</string>
     <string name="route_asset_updated">Обновлено</string>
     <string name="route_asset_no_update">Обновлений нет</string>
     <string name="route_asset_status">Локальная версия: %s</string>
@@ -301,13 +301,13 @@
     <string name="hysteria_auth_type">Тип аутентификации</string>
     <string name="hysteria_obfs">Пароль для обфускации</string>
     <string name="experimental_no_termination_signal">Не отправлять одинарный дуплексный сигнал завершения соединения для TCP-соединения при передаче через VMess. Это нарушит работу некоторых приложений.</string>
-    <string name="experimental_authenticated_length">Сделать длину каждого сегмента полезной нагрузки неизменяемым. Этот эксперимент требует, что бы клиент и сервер оба использовали одинаковую версию v2ray-core. Больше обновлений со временем.</string>
+    <string name="experimental_authenticated_length">Сделать длину каждого сегмента полезной нагрузки неизменяемой. Этот эксперимент требует, что бы клиент и сервер оба использовали одинаковую версию v2ray-core. Больше обновлений со временем.</string>
     <string name="experimental_settings">Экспериментально</string>
     <string name="route_need_vpn">Правило маршрутизации \"%s\" зависит от VPN, поэтому игнорируется.</string>
     <string name="route_for">Правило для %s</string>
     <string name="app_no_launcher">Это приложения не имеет интерфейса.</string>
     <string name="copy_failed">Не удалось скопировать.</string>
-    <string name="copy_success">Копировано успешно!</string>
+    <string name="copy_success">Копирование выполнено!</string>
     <string name="create_rule">Создать правило</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="copy_package_name">Копировать имя пакета</string>
@@ -600,4 +600,5 @@
     <string name="disable_toggle_shortcut">Отключить ярлык переключения</string>
     <string name="disable_tasker_integration">Отключить интеграцию Tasker</string>
     <string name="kill_and_restart">Принудительно закройте и перезапустите приложение, чтобы изменения вступили в силу</string>
+    <string name="ssh_skip_host_key_verification">Пропустить проверку ключа хоста</string>
 </resources>
