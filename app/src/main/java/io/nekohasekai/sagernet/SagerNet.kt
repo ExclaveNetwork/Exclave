@@ -98,14 +98,27 @@ class SagerNet : Application(),
         if (DataStore.goDebug.isNotEmpty()) {
             // This is set after Go runtime initialization. Therefore, not all GODEBUG can take effect.
             Libexclavecore.setenv("GODEBUG", DataStore.goDebug)
+            try {
+                Libexclavecore.setTLSPolicy(DataStore.goDebug)
+            } catch (e: Exception) {
+                Logs.w(e)
+                Toast.makeText(this, e.readableMessage, Toast.LENGTH_LONG).show()
+            }
         }
         if (DataStore.environmentVariables.isNotEmpty()) {
             for (variable in DataStore.environmentVariables.split("\n")) {
                 if (!variable.contains("=")) continue
-                Libexclavecore.setenv(
-                    variable.substringBefore("="),
-                    variable.substringAfter("=")
-                )
+                val key = variable.substringBefore("=")
+                val value = variable.substringAfter("=")
+                Libexclavecore.setenv(key, value)
+                if (key == "GODEBUG") {
+                    try {
+                        Libexclavecore.setTLSPolicy(value)
+                    } catch (e: Exception) {
+                        Logs.w(e)
+                        Toast.makeText(this, e.readableMessage, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }
 
