@@ -51,7 +51,7 @@
     <string name="theme">قالب</string>
     <string name="menu_about">درباره</string>
     <string name="menu_group">گروه</string>
-    <string name="logcat">گرفتن گزارش اشکال‌زدایی</string>
+    <string name="logcat">برون‌ریزی اطلاعات اشکال‌زدایی</string>
     <string name="version_x">نسخه (%s)</string>
     <string name="app_version">نسخه</string>
     <string name="github">کد منبع</string>
@@ -183,11 +183,11 @@
     <string name="delete_confirm_prompt">آیا مطمئن هستید که می خواهید این نمایه را حذف کنید؟</string>
     <string name="delete">حذف</string>
     <string name="profile_config">پیکربندی نمایه</string>
-    <string name="file_manager_missing">دستگاه شما فاقد انتخابگر پرونده استاندارد اندروید است، لطفاً یکی از آنها را نصب کنید، مانند Material Files.</string>
+    <string name="file_manager_missing">دستگاه شما فاقد انتخاب‌گر پرونده استاندارد اندروید است، لطفاً یکی از آنها را نصب کنید، مانند Material Files.</string>
     <string name="action_import_err">وارد کردن انجام نشد.</string>
-    <string name="action_import_msg">درون‌ریزی با موفقیت انجام شد!</string>
+    <string name="action_import_msg">با موفقیت درون‌ریزی شد!</string>
     <string name="action_export_err">صادرات انجام نشد.</string>
-    <string name="action_export_msg">با موفقیت صادر شد!</string>
+    <string name="action_export_msg">با موفقیت برون‌ریزی شد!</string>
     <string name="action_import_file">وارد کردن از طریق فایل</string>
     <string name="action_import">وارد کردن از کلیپ بورد</string>
     <string name="action_export">برون‌بری</string>
@@ -235,7 +235,7 @@
     <string name="enable_mux">فعالسازی تسهیم کننده</string>
     <string name="traffic_sniffing">فعال کردن استشمام ترافیک</string>
     <string name="domain_strategy">استراتژی حل دامنه</string>
-    <string name="route_opt_bypass_lan">بای‌پس LAN</string>
+    <string name="route_opt_bypass_lan">نادیده گرفتن نشانی‌های خصوصی</string>
     <string name="route_not_asset">پرونده دارایی نیست: به استثنای .dat ، اما %s</string>
     <string name="route_asset_updated">به روز شده</string>
     <string name="route_asset_no_update">بدون به‌روزرسانی</string>
@@ -354,9 +354,7 @@
     <string name="stun_test_summary">تشخیص رفتار نقشه‌برداری NAT کلاینت و رفتار فیلترینگ NAT تعریف شده در RFC5780 با استفاده از STUN.</string>
     <string name="missing_permission">مجوز اعطا نشده</string>
     <string name="root_ca_mozilla">Mozilla</string>
-    <string name="experimental_reduced_iv_head_entropy">این پیشنهاد GFWReport برای یک اقدام متقابل برای جریان تصادفی مانند رفتار مسدود کردن پروتکل مشاهده شده در GFW است.
-\n
-\nاین گزینه 6 بایت اول IV را به کاراکترهای قابل چاپ مجددا تبدیل می‌کند، این امکان در صورت فعال بودن باعث می‌شود هر کسی که در مسیر شبکه است بتواند پروتکل را شناسایی کند.</string>
+    <string name="experimental_reduced_iv_head_entropy">این پیشنهاد GFWReport برای یک اقدام متقابل برای جریان تصادفی مانند رفتار مسدود کردن پروتکل مشاهده شده در GFW است. \n \nاین گزینه 6 بایت اول IV را به کاراکترهای قابل چاپ مجددا تبدیل می‌کند، این امکان در صورت فعال بودن باعث می‌شود هر کسی که در مسیر شبکه است بتواند پروتکل را شناسایی کند.</string>
     <string name="invalid_backup_file">فایل پشتیبان نامعتبر است</string>
     <string name="tasker_action_stop_service">توقف سرویس</string>
     <string name="tasker_settings">تنظیمات وظیفه‌دهنده</string>
@@ -455,7 +453,7 @@
     <string name="rules_geosite_url">نشانی فایل geosite.dat</string>
     <string name="rules_geoip_url">نشانی فایل geosite.dat</string>
     <string name="http_proxy_exception_list">HTTP 代理例外列表</string>
-    <string name="mux_settings">تنظیمات Mux</string>
+    <string name="mux_settings">تنظیمات Max.Cool</string>
     <string name="update_subscription">به‌روزرسانی اشتراک</string>
     <string name="group_not_a_subscription">این گروه یک اشتراک نیست.</string>
     <string name="enable_fragment">فعال‌سازی قطعه‌قطعه‌سازی پیام TLS Client Hello</string>
@@ -562,7 +560,7 @@
     <string name="mieru_traffic_pattern">الگوی ترافیک</string>
     <string name="balancer_use_landing_proxy">گروه پیشکار مبدأ</string>
     <string name="balancer_use_front_proxy">استفاده از گروه پیشکار پیش‌فرض</string>
-    <string name="insecure_warning_detail">امنیت این پروفایل معادل متن ساده (بدون رمزنگاری) است.\nاین هشدار به دلیل فعال بودن «نکات امنیتی» نمایش داده می‌شود.</string>
+    <string name="insecure_warning_detail">امنیت این پروفایل معادل متن ساده (بدون رمزنگاری) است.\n\nاین هشدار به دلیل فعال بودن «نکات امنیتی» نمایش داده می‌شود.</string>
     <string name="hysteria_hop_interval_min">حداقل فاصله زمانی تغییر پورت (ثانیه)</string>
     <string name="hysteria_hop_interval_max">حداکثر فاصله زمانی تغییر پورت (ثانیه)</string>
     <string name="hysteria_bbr_profile">پروفایل کنترل ازدحام BBR</string>
@@ -586,4 +584,11 @@
     <string name="option_globally_enabled">این گزینه به صورت سراسری فعال شده و مقدار آن حذف خواهد شد.</string>
     <string name="snell_obfs_uri">نشانی پنهان‌سازی</string>
     <string name="uri_template">الگوی URI</string>
+    <string name="ssh_host_key">کلید میزبان</string>
+    <string name="naiveproxy_tunnel_timeout">مهلت زمانی تونل (ثانیه)</string>
+    <string name="naiveproxy_idle_timeout">مهلت بی‌کاری (ثانیه)</string>
+    <string name="disable_toggle_shortcut">غیرفعال‌کردن میان‌بر تغییر وضعیت</string>
+    <string name="disable_tasker_integration">غیرفعال‌کردن یکپارچه‌سازی با Tasker</string>
+    <string name="kill_and_restart">برای اعمال تغییرات، برنامه را به‌طور کامل ببندید و دوباره اجرا کنید</string>
+    <string name="ssh_skip_host_key_verification">از بررسی کلید میزبان صرف‌نظر شود</string>
 </resources>
