@@ -1,6 +1,6 @@
 #!/bin/bash
 
-CGO_LDFLAGS="-Wl,-z,max-page-size=16384" gomobile bind -v -androidapi 21 -ldflags="-checklinkname=0" -tags="with_clash,badlinkname" "github.com/exclavenetwork/libexclavecore" || exit 1
+CGO_LDFLAGS="-Wl,-z,max-page-size=16384" gomobile bind -v -androidapi 21 -tags="with_clash" "github.com/exclavenetwork/libexclavecore" || exit 1
 
 proj=../../app/libs
 if [ -d $proj ]; then
