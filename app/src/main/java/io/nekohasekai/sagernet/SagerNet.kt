@@ -95,6 +95,23 @@ class SagerNet : Application(),
         DataStore.init()
         updateNotificationChannels()
 
+        val processName = if (Build.VERSION.SDK_INT >= 28) {
+            getProcessName()
+        } else {
+            @SuppressLint("DiscouragedPrivateApi", "PrivateApi")
+            try {
+                Class.forName("android.app.ActivityThread").getDeclaredMethod("currentProcessName").invoke(null) as String
+            } catch (_: Exception) {
+                BuildConfig.APPLICATION_ID
+            }
+        }
+        val isMainProcess = processName == BuildConfig.APPLICATION_ID
+
+        val lastStartupFailed = DataStore.lastStartupFailed
+        if (isMainProcess) {
+            DataStore.lastStartupFailed = true
+        }
+
         // set environment variables with Os.setenv
         // libc environ is synced to Go in https://github.com/ExclaveNetwork/LibExclaveCore/blob/274b5f0e5cfbda8bdc32e320f3aafcd7c70f83a7/env/init.go#L29-L35
         // hopefully this will happen before the initialization of most Go packages, including crypto/tls
@@ -105,22 +122,37 @@ class SagerNet : Application(),
         }
         if (DataStore.environmentVariables.isNotEmpty()) {
             for (variable in DataStore.environmentVariables.split("\n")) {
-                if (!variable.contains("=")) continue
-                val key = variable.substringBefore("=")
-                val value = variable.substringAfter("=")
+                val pos = variable.indexOf('=')
+                if (pos < 0) continue
+                val key = variable.substring(0, pos)
+                val value = if (pos == variable.length - 1) "" else variable.substring(pos + 1)
                 env[key] = value
             }
         }
 
-        env.forEach { (key, value) ->
-            Os.setenv(key, value, true)
+        if (!lastStartupFailed) {
+            env.forEach { (key, value) ->
+                Os.setenv(key, value, true)
+            }
+        } else if (isMainProcess) {
+            // If incorrect environment variables causes panic during Go initialization,
+            // users have no chance to open the app and change them back.
+            Toast.makeText(this,
+                "Skipped setting GODEBUG and env var because they caused a crash.",
+                Toast.LENGTH_LONG).show()
         }
 
         Seq.setContext(this)
 
-        env.forEach { (key, value) ->
-            // also set environment variables with Go os.Setenv, just in case
-            Libexclavecore.setenv(key, value)
+        if (!lastStartupFailed) {
+            env.forEach { (key, value) ->
+                // also set environment variables with Go os.Setenv, just in case
+                Libexclavecore.setenv(key, value)
+            }
+        }
+
+        if (isMainProcess) {
+            DataStore.lastStartupFailed = false
         }
 
         if (DataStore.getInstalledPackagesInited) {
@@ -128,19 +160,6 @@ class SagerNet : Application(),
                 PackageCache.register()
             }
         }
-
-        val processName = if (Build.VERSION.SDK_INT >= 28) {
-            getProcessName()
-        } else {
-            @SuppressLint("PrivateApi")
-            try {
-                Class.forName("android.app.ActivityThread").getDeclaredMethod("currentProcessName").invoke(null) as String
-            } catch (_: Exception) {
-                BuildConfig.APPLICATION_ID
-            }
-        }
-
-        val isMainProcess = processName == BuildConfig.APPLICATION_ID
 
         if (!isMainProcess) {
             Libexclavecore.setUidDumper(this, Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
