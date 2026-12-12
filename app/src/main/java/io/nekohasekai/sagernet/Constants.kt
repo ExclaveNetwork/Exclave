@@ -103,6 +103,7 @@ object Key {
     const val PPROF_SERVER = "pprofServer"
     const val GODEBUG = "goDebug"
     const val ENVIRONMENT_VARIABLES = "environmentVariables"
+    const val LAST_STARTUP_FAILED = "lastStartupFailed"
 
     const val ALWAYS_SHOW_ADDRESS = "alwaysShowAddress"
     const val SHOW_GROUP_NAME = "showGroupName"
