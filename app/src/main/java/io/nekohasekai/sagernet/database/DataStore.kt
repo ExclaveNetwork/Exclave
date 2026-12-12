@@ -190,6 +190,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var pprofServer by configurationStore.string(Key.PPROF_SERVER)
     var goDebug by configurationStore.string(Key.GODEBUG)
     var environmentVariables by configurationStore.string(Key.ENVIRONMENT_VARIABLES)
+    var lastStartupFailed by configurationStore.boolean(Key.LAST_STARTUP_FAILED)
     var enablePcap by configurationStore.boolean(Key.ENABLE_PCAP)
     var allowAppsBypassVpn by configurationStore.boolean(Key.ALLOW_APPS_BYPASS_VPN)
     var acquireWakeLock by configurationStore.boolean(Key.ACQUIRE_WAKE_LOCK)
