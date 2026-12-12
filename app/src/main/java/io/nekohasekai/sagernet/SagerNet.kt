@@ -38,6 +38,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.PowerManager
 import android.os.StrictMode
+import android.system.Os
 import android.util.Log
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
@@ -93,20 +94,33 @@ class SagerNet : Application(),
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler)
         DataStore.init()
         updateNotificationChannels()
-        Seq.setContext(this)
 
+        // set environment variables with Os.setenv
+        // libc environ is synced to Go in https://github.com/ExclaveNetwork/LibExclaveCore/blob/274b5f0e5cfbda8bdc32e320f3aafcd7c70f83a7/env/init.go#L29-L35
+        // hopefully this will happen before the initialization of most Go packages, including crypto/tls
+        // Os.setenv must be before all Go functions, including Seq.setContext(this)
+        val env = mutableMapOf<String, String>()
         if (DataStore.goDebug.isNotEmpty()) {
-            // This is set after Go runtime initialization. Therefore, not all GODEBUG can take effect.
-            Libexclavecore.setenv("GODEBUG", DataStore.goDebug)
+            env["GODEBUG"] = DataStore.goDebug
         }
         if (DataStore.environmentVariables.isNotEmpty()) {
             for (variable in DataStore.environmentVariables.split("\n")) {
                 if (!variable.contains("=")) continue
-                Libexclavecore.setenv(
-                    variable.substringBefore("="),
-                    variable.substringAfter("=")
-                )
+                val key = variable.substringBefore("=")
+                val value = variable.substringAfter("=")
+                env[key] = value
             }
+        }
+
+        env.forEach { (key, value) ->
+            Os.setenv(key, value, true)
+        }
+
+        Seq.setContext(this)
+
+        env.forEach { (key, value) ->
+            // also set environment variables with Go os.Setenv, just in case
+            Libexclavecore.setenv(key, value)
         }
 
         if (DataStore.getInstalledPackagesInited) {
