@@ -452,7 +452,6 @@
     <string name="route_rules_custom">سفارشی‌سازی</string>
     <string name="rules_geosite_url">نشانی فایل geosite.dat</string>
     <string name="rules_geoip_url">نشانی فایل geosite.dat</string>
-    <string name="http_proxy_exception_list">HTTP 代理例外列表</string>
     <string name="mux_settings">تنظیمات Mux.Cool</string>
     <string name="update_subscription">به‌روزرسانی اشتراک</string>
     <string name="group_not_a_subscription">این گروه یک اشتراک نیست.</string>
