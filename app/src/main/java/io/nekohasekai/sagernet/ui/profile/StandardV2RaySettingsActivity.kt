@@ -559,11 +559,11 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
             newValue as String
             val visionEnabled = newValue != fv[0]
             packetEncoding.isEnabled = !visionEnabled
-            updateMux(!visionEnabled)
             mux.isEnabled = !visionEnabled
             if (visionEnabled) {
                 packetEncoding.value = pev[2]
                 mux.isChecked = false
+                updateMux(muxChecked = false)
             }
             true
         }
@@ -602,7 +602,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         if (muxPacketEncoding.value !in pev) {
             muxPacketEncoding.value = pev[0]
         }
-        mux.isEnabled = xtlsFlow.value == fv[0]
+        mux.isEnabled = bean !is VLESSBean || xtlsFlow.value == fv[0]
         mux.setOnPreferenceChangeListener { _, newValue ->
             updateMux(newValue as Boolean)
             true
@@ -652,9 +652,9 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     val kcpQuicHeadersValue = app.resources.getStringArray(R.array.kcp_quic_headers_value)
     val quicSecurityValue = app.resources.getStringArray(R.array.quic_security_value)
 
-    fun updateMux(enabled: Boolean) {
-        muxConcurrency.isVisible = enabled
-        muxPacketEncoding.isVisible = enabled
+    fun updateMux(muxChecked: Boolean) {
+        muxConcurrency.isVisible = muxChecked
+        muxPacketEncoding.isVisible = muxChecked
     }
 
     fun updateView(network: String) {
