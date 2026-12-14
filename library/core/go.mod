@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261213141153-c194a30c4820
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261214144035-1e7b0071b32c
 
 require (
 	filippo.io/age v1.4.0 // indirect
@@ -15,11 +15,11 @@ require (
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
 	github.com/enfein/mieru/v3 v3.40.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261213141034-f12cd145adff // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261214143859-ce81d68b80d9 // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.0-2 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.0-2 // indirect
-	github.com/exclavenetwork/reality v0.0.0-20261210200856-09c10a6f8945 // indirect
+	github.com/exclavenetwork/reality v0.0.0-20261214143603-87e30179ff30 // indirect
 	github.com/exclavenetwork/sing-juicity v0.3.3 // indirect
 	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261210203319-0e16fb9af0fd // indirect
 	github.com/gofrs/uuid/v5 v5.5.1 // indirect
@@ -28,7 +28,7 @@ require (
 	github.com/google/btree v1.1.3 // indirect
 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
 	github.com/hashicorp/yamux v0.1.2 // indirect
-	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/lunixbochs/struc v0.0.0-20241101090106-8d528fa2c543 // indirect
 	github.com/metacubex/utls v1.9.0-alpha.1 // indirect
@@ -42,7 +42,7 @@ require (
 	github.com/refraction-networking/utls v1.8.3-0.20261118233537-360383f893fb // indirect
 	github.com/riobard/go-bloom v0.0.0-20200614022211-cdc8013cb5b3 // indirect
 	github.com/sagernet/quic-go v0.66.0-sing-box-mod.1 // indirect
-	github.com/sagernet/sing v0.9.7-0.20261213130439-1e6af4a416e8 // indirect
+	github.com/sagernet/sing v0.9.7-0.20261214002419-ed0a126fcbb2 // indirect
 	github.com/sagernet/sing-mux v0.3.10-0.20261130041420-bc4e03cf6f04 // indirect
 	github.com/sagernet/sing-quic v0.7.2-0.20261207120018-a512d1004402 // indirect
 	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261114055504-854fa8eed597 // indirect
@@ -75,3 +75,6 @@ require (
 
 // workaround https://github.com/google/gvisor/commit/868dfbce4fd59f03145e2bc5ac0b585917c371fa
 replace gvisor.dev/gvisor => gvisor.dev/gvisor v0.0.0-20250429202743-3a608a52255d
+
+// https://github.com/HyNetworks/quic-go/pull/11
+replace github.com/apernet/quic-go => github.com/exclavenetwork/apernet-quic-go v0.65.1-0.20261213143716-38a596da71ac
