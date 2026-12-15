@@ -101,7 +101,7 @@ class ActiveFragment : Fragment(R.layout.layout_traffic_list) {
             }
 
             val now = System.currentTimeMillis() / 1000
-            val list = statsList.filter { it.deactivateAt == 0 || now - it.deactivateAt < 5 }
+            val list = statsList.filter { it.deactivateAt == 0L || now - it.deactivateAt < 5L }
                 .toSortedSet { a, b ->
                     val dataA = a.uplink + a.downlink
                     val dataB = b.uplink + b.downlink
@@ -180,8 +180,14 @@ class ActiveFragment : Fragment(R.layout.layout_traffic_list) {
             binding.desc.text = packageName?.let {
                 "$packageName (${stats.uid})"
             } ?: "UID ${stats.uid} (${stats.uid})"
-            binding.tcpConnections.text = resources.getQuantityString(R.plurals.tcp_connections, stats.tcpConnections, stats.tcpConnections)
-            binding.udpConnections.text = resources.getQuantityString(R.plurals.udp_connections, stats.udpConnections, stats.udpConnections)
+            binding.tcpConnections.text = resources.getQuantityString(
+                R.plurals.tcp_connections,
+                stats.tcpConnections.toInt(), stats.tcpConnections
+            )
+            binding.udpConnections.text = resources.getQuantityString(
+                R.plurals.udp_connections,
+                stats.udpConnections.toInt(), stats.udpConnections
+            )
             binding.trafficUplink.text = getString(
                 R.string.traffic_uplink,
                 FormatFileSizeCompat.formatFileSize(requireContext(), stats.uplinkTotal, DataStore.useIECUnit),

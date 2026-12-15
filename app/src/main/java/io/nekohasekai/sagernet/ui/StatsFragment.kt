@@ -201,10 +201,12 @@ class StatsFragment : Fragment(R.layout.layout_traffic_list) {
                 "$packageName (${stats.uid})"
             } ?: "UID ${stats.uid} (${stats.uid})"
             binding.tcpConnections.text = resources.getQuantityString(
-                R.plurals.tcp_connections, stats.tcpConnectionsTotal, stats.tcpConnectionsTotal
+                R.plurals.tcp_connections,
+                stats.tcpConnectionsTotal.toInt(), stats.tcpConnectionsTotal
             )
             binding.udpConnections.text = resources.getQuantityString(
-                R.plurals.udp_connections, stats.udpConnectionsTotal, stats.udpConnectionsTotal
+                R.plurals.udp_connections,
+                stats.udpConnectionsTotal.toInt(), stats.udpConnectionsTotal
             )
             binding.trafficUplink.text = getString(
                 R.string.traffic_uplink_total,

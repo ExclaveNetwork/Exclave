@@ -26,15 +26,15 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class AppStats(
     var uid: Int,
-    var tcpConnections: Int,
-    var udpConnections: Int,
-    var tcpConnectionsTotal: Int,
-    var udpConnectionsTotal: Int,
+    var tcpConnections: Long,
+    var udpConnections: Long,
+    var tcpConnectionsTotal: Long,
+    var udpConnectionsTotal: Long,
     var uplink: Long,
     var downlink: Long,
     var uplinkTotal: Long,
     var downlinkTotal: Long,
-    var deactivateAt: Int
+    var deactivateAt: Long
 ) : Parcelable {
 
    operator fun plusAssign(stats: StatsEntity) {

@@ -30,8 +30,8 @@ import kotlinx.parcelize.Parcelize
 class StatsEntity(
     @PrimaryKey(autoGenerate = true) var id: Int = 0,
     var uid: Int = 0,
-    var tcpConnections: Int = 0,
-    var udpConnections: Int = 0,
+    var tcpConnections: Long = 0L,
+    var udpConnections: Long = 0L,
     var uplink: Long = 0L,
     var downlink: Long = 0L
 ) : Parcelable {
@@ -40,15 +40,15 @@ class StatsEntity(
         PackageCache.awaitLoadSync()
         return AppStats(
             uid,
-            0,
-            0,
+            0L,
+            0L,
             tcpConnections,
             udpConnections,
-            0,
-            0,
+            0L,
+            0L,
             uplink,
             downlink,
-            0
+            0L
         )
     }
 
