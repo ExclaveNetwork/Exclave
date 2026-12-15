@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261214144035-1e7b0071b32c
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261215063431-b94bbe1411f5
 
 require (
 	filippo.io/age v1.4.0 // indirect
@@ -14,8 +14,8 @@ require (
 	github.com/apernet/quic-go v0.65.1-0.20261109005002-2895f039137a // indirect
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
-	github.com/enfein/mieru/v3 v3.40.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261214143859-ce81d68b80d9 // indirect
+	github.com/enfein/mieru/v3 v3.41.0 // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261215063159-576e0017845e // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.0-2 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.0-2 // indirect
@@ -54,7 +54,7 @@ require (
 	github.com/v2fly/ss-bloomring v0.0.0-20210312155135-28617310f63e // indirect
 	github.com/v2fly/struc v0.0.0-20241227015403-8e8fa1badfd6 // indirect
 	github.com/xtaci/smux v1.5.63 // indirect
-	github.com/xtaci/xlib-go v1.0.7 // indirect
+	github.com/xtaci/xlib-go v1.0.8 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go4.org/netipx v0.0.0-20260823151212-3075585bcbeb // indirect
 	golang.org/x/crypto v0.61.0 // indirect
