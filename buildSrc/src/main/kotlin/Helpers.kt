@@ -72,7 +72,7 @@ fun Project.setupCommon(projectName: String = "") {
                 minorApiLevel = 2
             }
         }
-        defaultConfig.minSdk = if (projectName.lowercase() == "naive") 24 else 21
+        defaultConfig.minSdk = 21
         compileOptions.sourceCompatibility = JavaVersion.VERSION_21
         compileOptions.targetCompatibility = JavaVersion.VERSION_21
         lint.showAll = true
@@ -155,35 +155,6 @@ fun Project.setupAppCommon(projectName: String = "") {
                 isUniversalApk = false
                 reset()
                 include("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
-            }
-        }
-    }
-}
-
-fun Project.setupPlugin(projectName: String) {
-    setupAppCommon(projectName)
-
-    val propPrefix = projectName.uppercase()
-    val verName = requireMetadata().getProperty("${propPrefix}_VERSION_NAME").trim()
-    val verCode = requireMetadata().getProperty("${propPrefix}_VERSION").trim().toInt()
-
-    androidApp.apply {
-        defaultConfig.versionName = verName
-        defaultConfig.versionCode = verCode
-        flavorDimensions.add("vendor")
-        productFlavors.create("oss")
-    }
-    androidComponents.apply {
-        onVariants { variant ->
-            variant.outputs.forEach { output ->
-                (output as? VariantOutputImpl)?.let { variantOutputImpl ->
-                    val versionName = variantOutputImpl.versionName.orNull.orEmpty()
-                    variantOutputImpl.outputFileName.set(variantOutputImpl.outputFileName.get()
-                        .replace(project.name, "${projectName}-plugin-$versionName")
-                        .replace("-release", "")
-                        .replace("-oss", "")
-                    )
-                }
             }
         }
     }
