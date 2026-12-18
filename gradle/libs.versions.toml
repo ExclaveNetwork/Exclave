@@ -4,11 +4,11 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 okhttp = { module = "com.squareup.okhttp3:okhttp", version = "5.5.1" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version = "1.11.0" }
 #noinspection SimilarGradleDependency
-core-ktx = { module = "androidx.core:core-ktx", version = "1.19.1" }
+core-ktx = { module = "androidx.core:core-ktx", version = "1.20.0" }
 #noinspection SimilarGradleDependency
 activity-ktx = { module = "androidx.activity:activity-ktx", version = "1.13.0" }
 #noinspection SimilarGradleDependency
-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version = "1.9.1" }
+fragment-ktx = { module = "androidx.fragment:fragment-ktx", version = "1.9.2" }
 #noinspection SimilarGradleDependency
 camera-view = { module = "androidx.camera:camera-view", version = "1.7.0" }
 #noinspection SimilarGradleDependency
@@ -35,7 +35,7 @@ material = { module = "com.google.android.material:material", version = "1.14.0"
 gson = { module = "com.google.code.gson:gson", version = "2.15.0" }
 bouncycastle = { module = "org.bouncycastle:bcpkix-jdk18on", version = "1.87" }
 zxing-core = { module = "com.google.zxing:core", version = "3.5.4" }
-protobuf-java = { module = "com.google.protobuf:protobuf-java", version = "4.36.2" }
+protobuf-java = { module = "com.google.protobuf:protobuf-java", version = "4.37.0" }
 snakeyaml = { module = "org.yaml:snakeyaml", version = "2.7" }
 material-about-library = { module = "com.github.daniel-stoneuk:material-about-library", version = "3.2.0-rc01" }
 process-phoenix = { module = "com.jakewharton:process-phoenix", version = "3.0.0" }

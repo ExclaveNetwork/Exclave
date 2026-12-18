@@ -102,7 +102,7 @@
         },
         {
             "uniqueId": "androidx.core:core",
-            "artifactVersion": "1.19.1"
+            "artifactVersion": "1.20.0"
         },
         {
             "uniqueId": "androidx.core:core-backported-fixes",
@@ -110,7 +110,7 @@
         },
         {
             "uniqueId": "androidx.core:core-ktx",
-            "artifactVersion": "1.19.1"
+            "artifactVersion": "1.20.0"
         },
         {
             "uniqueId": "androidx.core:core-viewtree",
@@ -150,11 +150,11 @@
         },
         {
             "uniqueId": "androidx.fragment:fragment",
-            "artifactVersion": "1.9.1"
+            "artifactVersion": "1.9.2"
         },
         {
             "uniqueId": "androidx.fragment:fragment-ktx",
-            "artifactVersion": "1.9.1"
+            "artifactVersion": "1.9.2"
         },
         {
             "uniqueId": "androidx.graphics:graphics-shapes",
@@ -410,7 +410,7 @@
         },
         {
             "uniqueId": "com.google.protobuf:protobuf-java",
-            "artifactVersion": "4.36.2"
+            "artifactVersion": "4.37.0"
         },
         {
             "uniqueId": "com.google.zxing:core",
