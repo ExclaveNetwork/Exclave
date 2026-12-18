@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27.4
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261215160448-86b99624a2e2
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261218142512-4a7c52e29b3b
 
 require (
 	filippo.io/age v1.4.0 // indirect
@@ -15,11 +15,11 @@ require (
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
 	github.com/enfein/mieru/v3 v3.41.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261215132706-5abb521c0fd5 // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261218142344-8012410c2df6 // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
-	github.com/exclavenetwork/hysteria/core/v2 v2.14.0-2 // indirect
-	github.com/exclavenetwork/hysteria/extras/v2 v2.14.0-2 // indirect
-	github.com/exclavenetwork/reality v0.0.0-20261214143603-87e30179ff30 // indirect
+	github.com/exclavenetwork/hysteria/core/v2 v2.14.1-1 // indirect
+	github.com/exclavenetwork/hysteria/extras/v2 v2.14.1-1 // indirect
+	github.com/exclavenetwork/reality v0.0.0-20261216062633-b7cde70246ae // indirect
 	github.com/exclavenetwork/sing-juicity v0.3.3 // indirect
 	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261210203319-0e16fb9af0fd // indirect
 	github.com/gofrs/uuid/v5 v5.5.1 // indirect
@@ -42,7 +42,7 @@ require (
 	github.com/refraction-networking/utls v1.8.3-0.20261118233537-360383f893fb // indirect
 	github.com/riobard/go-bloom v0.0.0-20200614022211-cdc8013cb5b3 // indirect
 	github.com/sagernet/quic-go v0.66.0-sing-box-mod.1 // indirect
-	github.com/sagernet/sing v0.9.7-0.20261214002419-ed0a126fcbb2 // indirect
+	github.com/sagernet/sing v0.9.7-0.20261215065026-5380e42d66c5 // indirect
 	github.com/sagernet/sing-mux v0.3.10-0.20261130041420-bc4e03cf6f04 // indirect
 	github.com/sagernet/sing-quic v0.7.2-0.20261207120018-a512d1004402 // indirect
 	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261213145502-4f499931b16e // indirect
@@ -57,8 +57,8 @@ require (
 	github.com/xtaci/xlib-go v1.0.8 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go4.org/netipx v0.0.0-20260823151212-3075585bcbeb // indirect
-	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/exp v0.0.0-20261214193729-c46b427933ef // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/exp v0.0.0-20261217223541-e6460879a3b2 // indirect
 	golang.org/x/mobile v0.0.0-20261210021432-8278c22f72ca // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
@@ -69,7 +69,7 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
 	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	gvisor.dev/gvisor v0.0.0-20261211183550-f1f2ead70338 // indirect
+	gvisor.dev/gvisor v0.0.0-20261214210023-6ef94a75066d // indirect
 	lukechampine.com/blake3 v1.5.3 // indirect
 )
 
