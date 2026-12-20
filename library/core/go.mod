@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27.4
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261219065309-891d0cef8280
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261220112018-f61d917389de
 
 require (
 	filippo.io/age v1.4.0 // indirect
@@ -15,13 +15,13 @@ require (
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
 	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
 	github.com/enfein/mieru/v3 v3.41.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261219065033-fe91aa93b86e // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261220111056-3e4ea7bbfda7 // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.1-1 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.1-1 // indirect
 	github.com/exclavenetwork/reality v0.0.0-20261216062633-b7cde70246ae // indirect
 	github.com/exclavenetwork/sing-juicity v0.3.3 // indirect
-	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261210203319-0e16fb9af0fd // indirect
+	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261220052938-ac2b5ab70bd1 // indirect
 	github.com/gofrs/uuid/v5 v5.5.1 // indirect
 	github.com/golang-collections/go-datastructures v0.0.0-20150211160725-59788d5eb259 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
@@ -38,13 +38,13 @@ require (
 	github.com/pires/go-proxyproto v0.16.0 // indirect
 	github.com/puzpuzpuz/xsync/v4 v4.5.2 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
-	github.com/quic-go/quic-go v0.66.0 // indirect
+	github.com/quic-go/quic-go v0.67.0 // indirect
 	github.com/refraction-networking/utls v1.8.3-0.20261118233537-360383f893fb // indirect
 	github.com/riobard/go-bloom v0.0.0-20200614022211-cdc8013cb5b3 // indirect
 	github.com/sagernet/quic-go v0.66.0-sing-box-mod.1 // indirect
 	github.com/sagernet/sing v0.9.7-0.20261215065025-7151e5119da6 // indirect
 	github.com/sagernet/sing-mux v0.3.10-0.20261218213852-cea218a74cf3 // indirect
-	github.com/sagernet/sing-quic v0.7.2-0.20261207120018-a512d1004402 // indirect
+	github.com/sagernet/sing-quic v0.7.2-0.20261220001257-19a78b86559f // indirect
 	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261213145502-4f499931b16e // indirect
 	github.com/sagernet/sing-shadowsocks2 v0.2.2-0.20261130040933-46f0d2cda3d6 // indirect
 	github.com/sagernet/sing-snell v0.0.0-20261130040758-408285b2f496 // indirect
