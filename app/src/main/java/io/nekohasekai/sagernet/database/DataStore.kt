@@ -539,6 +539,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var setNavigationBarColor by configurationStore.boolean(ExperimentalFlags.setNavigationBarColor.name)
     var disableShadowsocksPluginConfigActivity by configurationStore.boolean(ExperimentalFlags.disableShadowsocksPluginConfigActivity.name)
     var unifiedDelay by configurationStore.boolean(ExperimentalFlags.unifiedDelay.name)
+    var pluginNoPortForwarding by configurationStore.boolean(ExperimentalFlags.pluginNoPortForwarding.name)
 
     enum class ExperimentalFlags(val isBoolean: Boolean) {
         singuot(true),
@@ -565,6 +566,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
         setNavigationBarColor(true),
         disableShadowsocksPluginConfigActivity(true),
         unifiedDelay(true),
+        pluginNoPortForwarding(true),
     }
 
     fun configureExperimentalFlags(str: String) {

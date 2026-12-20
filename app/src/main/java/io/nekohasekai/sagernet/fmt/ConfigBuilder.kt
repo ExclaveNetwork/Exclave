@@ -2152,31 +2152,36 @@ fun buildV2RayConfig(
                         pastInboundTag = tag
                     })
                 } else if (proxyEntity.needExternal()) {
-                    val mappingPort = mkPort()
-                    bean.finalAddress = LOCALHOST
-                    bean.finalPort = mappingPort
+                    if (DataStore.pluginNoPortForwarding) {
+                        bean.finalAddress = bean.serverAddress
+                        bean.finalPort = bean.serverPort
+                    } else {
+                        val mappingPort = mkPort()
+                        bean.finalAddress = LOCALHOST
+                        bean.finalPort = mappingPort
 
-                    inbounds.add(InboundObject().apply {
-                        listen = LOCALHOST
-                        port = mappingPort
-                        tag = "$tagOutbound-mapping-${proxyEntity.id}"
-                        protocol = "dokodemo-door"
-                        settings = LazyInboundConfigurationObject(this,
-                            DokodemoDoorInboundConfigurationObject().apply {
-                                address = bean.serverAddress
-                                network = bean.network()
-                                port = bean.serverPort
-                                if (!forExport && DataStore.interruptReusedConnections && proxyEntity.naiveBean != null) {
-                                    interruptConnections = true
-                                }
+                        inbounds.add(InboundObject().apply {
+                            listen = LOCALHOST
+                            port = mappingPort
+                            tag = "$tagOutbound-mapping-${proxyEntity.id}"
+                            protocol = "dokodemo-door"
+                            settings = LazyInboundConfigurationObject(this,
+                                DokodemoDoorInboundConfigurationObject().apply {
+                                    address = bean.serverAddress
+                                    network = bean.network()
+                                    port = bean.serverPort
+                                    if (!forExport && DataStore.interruptReusedConnections && proxyEntity.naiveBean != null) {
+                                        interruptConnections = true
+                                    }
+                                })
+                            routing.rules.add(RoutingObject.RuleObject().apply {
+                                type = "field"
+                                inboundTag = listOf(tag)
+                                outboundTag = TAG_DIRECT
                             })
-                        routing.rules.add(RoutingObject.RuleObject().apply {
-                            type = "field"
-                            inboundTag = listOf(tag)
-                            outboundTag = TAG_DIRECT
                         })
-                    })
-                    hasTagDirect = true
+                        hasTagDirect = true
+                    }
                 }
 
                 if (!needGlobal) {

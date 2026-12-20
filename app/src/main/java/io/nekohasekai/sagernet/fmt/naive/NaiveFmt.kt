@@ -103,9 +103,13 @@ fun NaiveBean.buildNaiveConfig(port: Int, username: String = "", password: Strin
             addProperty("extra-headers", extraHeaders.listByLine().joinToString("\r\n"))
         }
         if (sni.isNotEmpty()) {
-            addProperty("host-resolver-rules","MAP $sni $finalAddress")
+            if (sni != finalAddress) {
+                addProperty("host-resolver-rules","MAP $sni $finalAddress")
+            }
         } else {
-            addProperty("host-resolver-rules", "MAP $serverAddress $finalAddress")
+            if (serverAddress != finalAddress) {
+                addProperty("host-resolver-rules", "MAP $serverAddress $finalAddress")
+            }
         }
         if (DataStore.logLevel != LogLevel.NONE) {
             addProperty("log", "")
