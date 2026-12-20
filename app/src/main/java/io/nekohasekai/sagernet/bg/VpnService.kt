@@ -86,7 +86,7 @@ class VpnService : BaseVpnService(),
             DataStore.fakeDNSIPv6PoolSize.takeIf { it.isNotEmpty() }?.toInt() ?: 65535
     }
 
-    lateinit var conn: ParcelFileDescriptor
+    private var conn: ParcelFileDescriptor? = null
     var tun: Tun2ray? = null
 
     private var active = false
@@ -126,7 +126,8 @@ class VpnService : BaseVpnService(),
         tun?.apply {
             close()
         }
-        if (::conn.isInitialized) conn.close()
+        conn?.close()
+        conn = null
         super.killProcesses()
         persistAppStats()
         active = false
@@ -289,7 +290,7 @@ class VpnService : BaseVpnService(),
         data.proxy!!.v2rayPoint.withLocalResolver(this)
 
         val config = TunConfig().apply {
-            fileDescriptor = conn.fd
+            fileDescriptor = conn!!.fd
             protect = needIncludeSelf
             mtu = DataStore.mtu
             discardICMP = DataStore.discardICMP
@@ -314,23 +315,27 @@ class VpnService : BaseVpnService(),
             config.discardIPv6BasedOnNetwork = true
         }
 
-        DataStore.tunBlockedUIDsOrPackageNames.takeIf { it.isNotEmpty() }?.let { uidsOrPackageNames ->
-            PackageCache.awaitLoadSync()
-            config.blockedUIDs = Libexclavecore.newBlockedUIDList()
-            for (uidOrPackageName in uidsOrPackageNames.split(",")) {
-                uidOrPackageName.toIntOrNull()?.let {
-                    config.blockedUIDs.add(it)
-                } ?: PackageCache[uidOrPackageName]?.let {
-                    config.blockedUIDs.add(it)
-                }
-            }
-        }
-
         if (tunImplementation == TunImplementation.SYSTEM) {
             config.protectPath = SagerNet.deviceStorage.noBackupFilesDir.toString() + "/protect_path"
         }
 
-        tun = Libexclavecore.newTun2ray(config)
+        try {
+            DataStore.tunBlockedUIDsOrPackageNames.takeIf { it.isNotEmpty() }?.let { uidsOrPackageNames ->
+                PackageCache.awaitLoadSync()
+                config.blockedUIDs = Libexclavecore.newBlockedUIDList()
+                for (uidOrPackageName in uidsOrPackageNames.split(",")) {
+                    uidOrPackageName.toIntOrNull()?.let {
+                        config.blockedUIDs.add(it)
+                    } ?: PackageCache[uidOrPackageName]?.let {
+                        config.blockedUIDs.add(it)
+                    }
+                }
+            }
+            tun = Libexclavecore.newTun2ray(config)
+        } catch (e: Exception) {
+            conn!!.close()
+            throw e
+        }
     }
 
     val appStats = mutableListOf<AppStats>()
