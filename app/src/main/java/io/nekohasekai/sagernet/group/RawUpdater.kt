@@ -68,6 +68,9 @@ object RawUpdater : GroupUpdater() {
                 ?: error(app.getString(R.string.no_proxies_found_in_subscription))
         } else {
             val response = Libexclavecore.newHttpClient().apply {
+                if (subscription.allowInsecure) {
+                    allowInsecure()
+                }
                 if (SagerNet.started && DataStore.startedProfile > 0) {
                     useUDS(SagerNet.deviceStorage.noBackupFilesDir.toString() + "/ipc.sock")
                 }

@@ -46,13 +46,14 @@ public class SubscriptionBean extends Serializable {
     public String nameFilter1;
     public String httpHeaders;
     public String agePrivateKey;
+    public Boolean allowInsecure;
 
     public SubscriptionBean() {
     }
 
     @Override
     public void serializeToBuffer(ByteBufferOutput output) {
-        output.writeInt(9);
+        output.writeInt(10);
         output.writeInt(type);
         output.writeString(link);
         output.writeBoolean(deduplication);
@@ -68,10 +69,11 @@ public class SubscriptionBean extends Serializable {
         output.writeString(nameFilter1);
         output.writeString(httpHeaders);
         output.writeString(agePrivateKey);
+        output.writeBoolean(allowInsecure);
     }
 
     public void serializeForShare(ByteBufferOutput output) {
-        output.writeInt(8);
+        output.writeInt(9);
         output.writeInt(type);
         output.writeString(link);
         output.writeBoolean(deduplication);
@@ -84,6 +86,7 @@ public class SubscriptionBean extends Serializable {
         output.writeString(nameFilter1);
         output.writeString(httpHeaders);
         output.writeString(agePrivateKey);
+        output.writeBoolean(allowInsecure);
     }
 
     @Override
@@ -160,6 +163,10 @@ public class SubscriptionBean extends Serializable {
                 agePrivateKey = "";
             }
         }
+
+        if (version >= 10) {
+            allowInsecure = input.readBoolean();
+        }
     }
 
     public void deserializeFromShare(ByteBufferInput input) {
@@ -224,6 +231,10 @@ public class SubscriptionBean extends Serializable {
                 agePrivateKey = "";
             }
         }
+
+        if (version >= 9) {
+            allowInsecure = input.readBoolean();
+        }
     }
 
     @Override
@@ -246,6 +257,7 @@ public class SubscriptionBean extends Serializable {
 
         if (httpHeaders == null) httpHeaders = "";
         if (agePrivateKey == null) agePrivateKey = "";
+        if (allowInsecure == null) allowInsecure = false;
     }
 
     public static final Creator<SubscriptionBean> CREATOR = new CREATOR<>() {
