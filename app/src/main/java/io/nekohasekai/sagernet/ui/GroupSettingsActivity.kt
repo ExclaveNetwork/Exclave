@@ -98,6 +98,7 @@ class GroupSettingsActivity(
         DataStore.subscriptionNameFilter1 = sub.nameFilter1
         DataStore.subscriptionHTTPHeaders = sub.httpHeaders
         DataStore.subscriptionAgePrivateKey = sub.agePrivateKey
+        DataStore.subscriptionAllowInsecure = sub.allowInsecure
         DataStore.frontProxyOutbound = frontProxy
         DataStore.landingProxyOutbound = landingProxy
         DataStore.frontProxy = if (frontProxy >= 0) 1 else 0
@@ -133,6 +134,7 @@ class GroupSettingsActivity(
                 nameFilter1 = DataStore.subscriptionNameFilter1
                 httpHeaders = DataStore.subscriptionHTTPHeaders
                 agePrivateKey = DataStore.subscriptionAgePrivateKey
+                allowInsecure = DataStore.subscriptionAllowInsecure
             }
         } else {
             subscription = SubscriptionBean().applyDefaultValues()
@@ -204,12 +206,14 @@ class GroupSettingsActivity(
         val agePrivateKey = findPreference<EditTextPreference>(Key.SUBSCRIPTION_AGE_PRIVATE_KEY)!!.apply {
             summaryProvider = PasswordSummaryProvider
         }
+        val allowInsecure = findPreference<SwitchPreference>(Key.SUBSCRIPTION_ALLOW_INSECURE)!!
 
         fun updateGroupType(groupType: Int = DataStore.groupType) {
             val isSubscription = groupType == GroupType.SUBSCRIPTION
             groupSubscription.isVisible = isSubscription
             subscriptionUpdate.isVisible = isSubscription
             httpHeaders.isVisible = isSubscription
+            allowInsecure.isVisible = isSubscription
             agePrivateKey.isVisible = isSubscription && (subscriptionType.value as String).toInt() == SubscriptionType.AGE
         }
         updateGroupType()
