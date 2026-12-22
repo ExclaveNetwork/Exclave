@@ -155,6 +155,10 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                                 v2rayBean.security = "tls"
                                 tls.getString("server_name")?.also {
                                     v2rayBean.sni = it
+                                    if (v2rayBean.type == "ws" && v2rayBean.host.isNullOrEmpty()) {
+                                        // https://github.com/SagerNet/sing-box/commit/9ec0aff352428d9bf89f952a1934ab1e3910b4c6
+                                        v2rayBean.host = if (Libexclavecore.isIPv6(it)) "[$it]" else it
+                                    }
                                 }
                                 tls.getBoolean("insecure")?.also {
                                     v2rayBean.allowInsecure = it
@@ -168,10 +172,6 @@ fun parseSingBoxOutbound(outbound: JsonObject): List<AbstractBean> {
                                     // https://github.com/SagerNet/sing-box/pull/1934
                                     v2rayBean.alpn = "h3"
                                 }
-                                /*if (v2rayBean.alpn == null && type == "http") {
-                                    // sing-box does not support HTTP/2 CONNECT
-                                    v2rayBean.alpn = "http/1.1"
-                                }*/
                                 if (!tls.contains("certificate_path")) {
                                     var cert: String? = null
                                     tls.getStringArray("certificate")?.also { certificate ->
