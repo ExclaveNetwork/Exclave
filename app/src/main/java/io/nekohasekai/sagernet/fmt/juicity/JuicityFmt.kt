@@ -63,13 +63,13 @@ fun parseJuicity(url: String): JuicityBean {
 }
 
 fun JuicityBean.toUri(): String? {
-    val builder = Libexclavecore.newURL("juicity").apply {
-        setHostPort(serverAddress, serverPort)
-        require(Uuid.parseHexDashOrNull(uuid) != null) { "invalid uuid" }
-        username = uuid
-        if (name.isNotEmpty()) {
-            fragment = name
-        }
+    require(Uuid.parseHexDashOrNull(uuid) != null) { "invalid uuid" }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "juicity"
+    builder.setHostPort(serverAddress, serverPort)
+    builder.username = uuid
+    if (name.isNotEmpty()) {
+        builder.fragment = name
     }
     if (password.isNotEmpty()) {
         builder.password = password

@@ -52,19 +52,19 @@ fun parseShadowQUIC(url: String): ShadowQUICBean {
 }
 
 fun ShadowQUICBean.toUri(): String? {
-    val builder = Libexclavecore.newURL("sq").apply {
-        if (name.isNotEmpty()) {
-            fragment = name
-        }
-        setHostPort(serverAddress, serverPort)
-        addQueryParameter("sni", sni.ifEmpty { error("missing sni") })
-        addQueryParameter("udp_mode", if (udpOverStream) "stream" else "datagram")
-        if (zeroRTT) {
-            addQueryParameter("zero_rtt", "true")
-        }
-        if (alpn.listByLineOrComma().isNotEmpty()) {
-            addQueryParameter("alpn", alpn.listByLineOrComma().joinToString(","))
-        }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "sq"
+    builder.setHostPort(serverAddress, serverPort)
+    if (name.isNotEmpty()) {
+        builder.fragment = name
+    }
+    builder.addQueryParameter("sni", sni.ifEmpty { error("missing sni") })
+    builder.addQueryParameter("udp_mode", if (udpOverStream) "stream" else "datagram")
+    if (zeroRTT) {
+        builder.addQueryParameter("zero_rtt", "true")
+    }
+    if (alpn.listByLineOrComma().isNotEmpty()) {
+        builder.addQueryParameter("alpn", alpn.listByLineOrComma().joinToString(","))
     }
     builder.username = username.ifEmpty { error("missing username") }
     builder.password = password.ifEmpty { error("missing password") }

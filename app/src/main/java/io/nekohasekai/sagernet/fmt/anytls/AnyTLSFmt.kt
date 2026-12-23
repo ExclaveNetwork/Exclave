@@ -62,12 +62,13 @@ fun AnyTLSBean.toUri(): String? {
     if (security != "tls") {
         error("anytls must use tls")
     }
-    val builder = Libexclavecore.newURL("anytls")
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "anytls"
     builder.setHostPort(serverAddress, serverPort)
     if (password.isNotEmpty()) {
         builder.username = password
     }
-    builder.rawPath = "/"
+    builder.path = "/"
     if (sni.isNotEmpty()) {
         builder.addQueryParameter("sni", sni)
     }

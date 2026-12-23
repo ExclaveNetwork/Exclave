@@ -2,7 +2,7 @@ module libexclavecore
 
 go 1.27.4
 
-require github.com/exclavenetwork/libexclavecore v0.0.0-20261220112018-f61d917389de
+require github.com/exclavenetwork/libexclavecore v0.0.0-20261223154941-9f566685cec2
 
 require (
 	filippo.io/age v1.4.0 // indirect
@@ -13,15 +13,15 @@ require (
 	github.com/anytls/sing-anytls v0.0.13 // indirect
 	github.com/apernet/quic-go v0.65.1-0.20261109005002-2895f039137a // indirect
 	github.com/dgryski/go-camellia v0.0.0-20191119043421-69a8a13fb23d // indirect
-	github.com/dgryski/go-metro v0.0.0-20261008173524-5059e0b1da03 // indirect
+	github.com/dgryski/go-metro v0.0.0-20261221200824-6a3bdc26b9cd // indirect
 	github.com/enfein/mieru/v3 v3.41.0 // indirect
-	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261220111056-3e4ea7bbfda7 // indirect
+	github.com/exclavenetwork/exclave-core/v5 v5.50.1-0.20261223154809-b07847d7c51e // indirect
 	github.com/exclavenetwork/go-stun v0.1.7-0.20261116063833-c0f093f1db98 // indirect
 	github.com/exclavenetwork/hysteria/core/v2 v2.14.1-1 // indirect
 	github.com/exclavenetwork/hysteria/extras/v2 v2.14.1-1 // indirect
 	github.com/exclavenetwork/reality v0.0.0-20261216062633-b7cde70246ae // indirect
 	github.com/exclavenetwork/sing-juicity v0.3.3 // indirect
-	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261220052938-ac2b5ab70bd1 // indirect
+	github.com/exclavenetwork/sing-shadowquic v0.0.0-20261221061334-c5c5f826f6ea // indirect
 	github.com/gofrs/uuid/v5 v5.5.1 // indirect
 	github.com/golang-collections/go-datastructures v0.0.0-20150211160725-59788d5eb259 // indirect
 	github.com/golang/protobuf v1.5.4 // indirect
@@ -43,10 +43,10 @@ require (
 	github.com/riobard/go-bloom v0.0.0-20200614022211-cdc8013cb5b3 // indirect
 	github.com/sagernet/quic-go v0.66.0-sing-box-mod.1 // indirect
 	github.com/sagernet/sing v0.9.7-0.20261215065025-7151e5119da6 // indirect
-	github.com/sagernet/sing-mux v0.3.10-0.20261218213852-cea218a74cf3 // indirect
-	github.com/sagernet/sing-quic v0.7.2-0.20261220001257-19a78b86559f // indirect
-	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261213145502-4f499931b16e // indirect
-	github.com/sagernet/sing-shadowsocks2 v0.2.2-0.20261130040933-46f0d2cda3d6 // indirect
+	github.com/sagernet/sing-mux v0.3.10-0.20261222105445-e0956bd0503b // indirect
+	github.com/sagernet/sing-quic v0.7.2-0.20261222105445-4e091c605615 // indirect
+	github.com/sagernet/sing-shadowsocks v0.2.9-0.20261222105445-c2a6315dad87 // indirect
+	github.com/sagernet/sing-shadowsocks2 v0.2.2-0.20261222105445-5a07ac6276e6 // indirect
 	github.com/sagernet/sing-snell v0.0.0-20261130040758-408285b2f496 // indirect
 	github.com/sagernet/smux v1.5.50-sing-box-mod.1 // indirect
 	github.com/seiflotfy/cuckoofilter v0.0.0-20240715131351-a2f2c23f1771 // indirect
@@ -54,11 +54,11 @@ require (
 	github.com/v2fly/ss-bloomring v0.0.0-20210312155135-28617310f63e // indirect
 	github.com/v2fly/struc v0.0.0-20241227015403-8e8fa1badfd6 // indirect
 	github.com/xtaci/smux v1.5.63 // indirect
-	github.com/xtaci/xlib-go v1.0.8 // indirect
+	github.com/xtaci/xlib-go v1.0.9 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go4.org/netipx v0.0.0-20260823151212-3075585bcbeb // indirect
 	golang.org/x/crypto v0.62.0 // indirect
-	golang.org/x/exp v0.0.0-20261218190411-d2ce13eaf1d9 // indirect
+	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 // indirect
 	golang.org/x/mobile v0.0.0-20261210021432-8278c22f72ca // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
@@ -66,10 +66,10 @@ require (
 	golang.org/x/time v0.16.0 // indirect
 	golang.zx2c4.com/wintun v0.0.0-20230126152724-0fa3db229ce2 // indirect
 	golang.zx2c4.com/wireguard v0.0.0-20261024220952-b3bc704ef0ee // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
 	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	gvisor.dev/gvisor v0.0.0-20261214210023-6ef94a75066d // indirect
+	gvisor.dev/gvisor v0.0.0-20261222234450-bfa7da1ba69b // indirect
 	lukechampine.com/blake3 v1.5.3 // indirect
 )
 

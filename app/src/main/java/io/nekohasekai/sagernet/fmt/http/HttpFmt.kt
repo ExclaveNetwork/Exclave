@@ -49,11 +49,11 @@ fun HttpBean.toUri(): String? {
     if (security != "tls" && security != "none") error("unsupported http with reality")
     if (type != "tcp" || headerType != "none") error("unsupported http with v2ray transport")
 
-    val builder = Libexclavecore.newURL(if (security == "tls") "https" else "http").apply {
-        setHostPort(serverAddress, serverPort)
-        if (name.isNotEmpty()) {
-            fragment = name
-        }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = if (security == "tls") "https" else "http"
+    builder.setHostPort(serverAddress, serverPort)
+    if (name.isNotEmpty()) {
+        builder.fragment = name
     }
     if (username.isNotEmpty()) {
         builder.username = username
@@ -66,6 +66,5 @@ fun HttpBean.toUri(): String? {
         // non-standard
         builder.addQueryParameter("sni", sni)
     }
-
     return builder.string
 }

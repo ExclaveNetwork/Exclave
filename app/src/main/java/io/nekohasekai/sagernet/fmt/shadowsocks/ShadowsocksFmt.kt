@@ -158,7 +158,8 @@ fun ShadowsocksBean.toUri(): String? {
     if (security != "none") error("unsupported ss with tls")
     if (type != "tcp" || headerType != "none") error("unsupported ss with v2ray transport")
 
-    val builder = Libexclavecore.newURL("ss")
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "ss"
     builder.setHostPort(serverAddress, serverPort)
     if (method in supportedShadowsocks2022Method) {
         validateShadowsocks2022Password(method, password)
@@ -169,7 +170,7 @@ fun ShadowsocksBean.toUri(): String? {
     }
 
     if (plugin.isNotEmpty() && PluginConfiguration(plugin).selected.isNotEmpty()) {
-        builder.rawPath = "/"
+        builder.path = "/"
         builder.addQueryParameter("plugin",
             PluginOptions(
                 PluginConfiguration(plugin).selected,

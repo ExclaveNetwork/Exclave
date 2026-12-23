@@ -42,11 +42,11 @@ fun parseHttp3(link: String): Http3Bean {
 }
 
 fun Http3Bean.toUri(): String {
-    val builder = Libexclavecore.newURL("quic").apply {
-        setHostPort(serverAddress, serverPort)
-        if (name.isNotEmpty()) {
-            fragment = name
-        }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "quic"
+    builder.setHostPort(serverAddress, serverPort)
+    if (name.isNotEmpty()) {
+        builder.fragment = name
     }
     if (username.isNotEmpty()) {
         builder.username = username
@@ -58,6 +58,5 @@ fun Http3Bean.toUri(): String {
         // non-standard
         builder.addQueryParameter("sni", sni)
     }
-
     return builder.string
 }

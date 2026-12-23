@@ -1140,7 +1140,8 @@ fun parseSingBoxEndpoint(endpoint: JsonObject): List<AbstractBean> {
                     password = it
                 }
                 endpoint.getString("path")?.also {
-                    uriTemplate = Libexclavecore.newURL("https").apply {
+                    uriTemplate = Libexclavecore.newURL().apply {
+                        scheme = "https"
                         setHostPort(serverAddress ?: "", serverPort ?: 0)
                     }.string + it
                 }

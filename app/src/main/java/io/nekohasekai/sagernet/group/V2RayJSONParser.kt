@@ -2344,7 +2344,8 @@ fun parseV2RayOutbound(outbound: JsonObject): List<AbstractBean> {
                                 val masquePath = masqueSettings.getString("path") ?: ""
                                 if (masqueHost.isNotEmpty() || masquePath.isNotEmpty()) {
                                     masqueBean.uriTemplate = try {
-                                        Libexclavecore.newURL("https").apply {
+                                        Libexclavecore.newURL().apply {
+                                            scheme = "https"
                                             if (masqueHost.isNotEmpty()) {
                                                 rawHost = masqueHost
                                             } else {

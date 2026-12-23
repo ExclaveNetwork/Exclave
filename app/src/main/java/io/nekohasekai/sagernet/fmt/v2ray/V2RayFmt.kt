@@ -723,18 +723,16 @@ private fun parseV2RayN(json: JsonObject): VMessBean {
 }
 
 fun StandardV2RayBean.toUri(): String? {
-    val builder = Libexclavecore.newURL(
-        when (this) {
-            is VMessBean -> "vmess"
-            is VLESSBean -> "vless"
-            is TrojanBean -> "trojan"
-            else -> error("impossible")
-        }
-    ).apply {
-        setHostPort(serverAddress, serverPort)
-        if (name.isNotEmpty()) {
-            fragment = name
-        }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = when (this) {
+        is VMessBean -> "vmess"
+        is VLESSBean -> "vless"
+        is TrojanBean -> "trojan"
+        else -> error("impossible")
+    }
+    builder.setHostPort(serverAddress, serverPort)
+    if (name.isNotEmpty()) {
+        builder.fragment = name
     }
 
     when (this) {

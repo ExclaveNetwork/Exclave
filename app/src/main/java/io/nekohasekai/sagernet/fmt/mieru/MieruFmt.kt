@@ -104,9 +104,9 @@ fun parseMieru(link: String): List<MieruBean> {
 }
 
 fun MieruBean.toUri(): String? {
-    val builder = Libexclavecore.newURL("mierus").apply {
-        host = serverAddress
-    }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "mierus"
+    builder.host = serverAddress
     if (username.isNotEmpty()) {
         builder.username = username
     } else {

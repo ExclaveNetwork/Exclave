@@ -90,10 +90,10 @@ fun SOCKSBean.toUri(): String? {
     if ((protocol == SOCKSBean.PROTOCOL_SOCKS4 || protocol == SOCKSBean.PROTOCOL_SOCKS4A) && password.isNotEmpty()) {
         error("SOCKS4 and SOCKS4A do not have password field")
     }
-    val builder = Libexclavecore.newURL("socks${protocolVersion()}").apply {
-        setHostPort(serverAddress, serverPort)
-        if (name.isNotEmpty()) fragment = name
-    }
+    val builder = Libexclavecore.newURL()
+    builder.scheme = "socks${protocolVersion()}"
+    builder.setHostPort(serverAddress, serverPort)
+    if (name.isNotEmpty()) builder.fragment = name
     if (username.isNotEmpty()) {
         builder.username = username
     }
