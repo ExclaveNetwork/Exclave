@@ -340,6 +340,7 @@ object Key {
     const val SUBSCRIPTION_HTTP_HEADERS = "subscriptionHTTPHeaders"
     const val SUBSCRIPTION_AGE_PRIVATE_KEY = "subscriptionAgePrivateKey"
     const val SUBSCRIPTION_ALLOW_INSECURE = "subscriptionAllowInsecure"
+    const val SUBSCRIPTION_PINNED_CERTIFICATE = "subscriptionPinnedCertificate"
 
     const val EDITING_ASSET_NAME = "editingAssetName"
     const val ASSET_NAME = "assetName"

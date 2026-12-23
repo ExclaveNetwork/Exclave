@@ -67,6 +67,12 @@
             app:title="@string/allow_insecure" />
 
         <EditTextPreference
+            app:icon="@drawable/ic_baseline_push_pin_24"
+            app:key="subscriptionPinnedCertificate"
+            app:title="@string/pinned_peer_certificate_sha256"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
             app:dialogLayout="@layout/layout_password_dialog"
             app:icon="@drawable/ic_settings_password"
             app:key="subscriptionAgePrivateKey"
