@@ -2,11 +2,11 @@
     "libraries": [
         {
             "uniqueId": "androidx.activity:activity",
-            "artifactVersion": "1.13.0"
+            "artifactVersion": "1.13.1"
         },
         {
             "uniqueId": "androidx.activity:activity-ktx",
-            "artifactVersion": "1.13.0"
+            "artifactVersion": "1.13.1"
         },
         {
             "uniqueId": "androidx.annotation:annotation",
@@ -414,7 +414,7 @@
         },
         {
             "uniqueId": "com.google.zxing:core",
-            "artifactVersion": "3.5.4"
+            "artifactVersion": "3.6.0"
         },
         {
             "uniqueId": "com.jakewharton:process-phoenix",

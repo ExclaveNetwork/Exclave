@@ -358,7 +358,7 @@
         },
         {
             "uniqueId": "com.google.zxing:core",
-            "artifactVersion": "3.5.4"
+            "artifactVersion": "3.6.0"
         },
         {
             "uniqueId": "com.jakewharton:process-phoenix",
