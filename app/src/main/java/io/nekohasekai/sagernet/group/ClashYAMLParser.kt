@@ -685,6 +685,7 @@ fun parseClashProxy(proxy: Map<String, Any?>): List<AbstractBean> {
                             geckoMinPacketSize = proxy.getInt("obfs-min-packet-size")?.takeIf { it > 0 }
                             geckoMaxPacketSize = proxy.getInt("obfs-max-packet-size")?.takeIf { it > 0 }
                         }
+                        "webrtc" -> return listOf()
                         else -> return listOf()
                     }
                 }
