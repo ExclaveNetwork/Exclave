@@ -343,9 +343,10 @@ fun buildV2RayConfig(
             levels = mapOf(
                 // dns
                 "1" to PolicyObject.LevelPolicyObject().apply {
-                    connIdle = 30
-                })
-
+                    tcpIdle = 300
+                    udpIdle = 30
+                },
+            )
             if (trafficStatistics) {
                 system = PolicyObject.SystemPolicyObject().apply {
                     statsOutboundDownlink = true
@@ -845,7 +846,7 @@ fun buildV2RayConfig(
                                                     address = bean.serverAddress
                                                     port = bean.serverPort
                                                     if (bean.username.isNotEmpty() || bean.password.isNotEmpty()) {
-                                                        users = listOf(HTTPInboundConfigurationObject.AccountObject().apply {
+                                                        users = listOf(HTTPOutboundConfigurationObject.ServerObject.UserObject().apply {
                                                             user = bean.username
                                                             pass = bean.password
                                                         })

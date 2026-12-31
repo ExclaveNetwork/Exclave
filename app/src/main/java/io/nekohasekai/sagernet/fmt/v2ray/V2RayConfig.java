@@ -203,6 +203,8 @@ public class V2RayConfig {
 
             public Integer handshake;
             public Integer connIdle;
+            public Integer tcpIdle;
+            public Integer udpIdle;
             public Integer uplinkOnly;
             public Integer downlinkOnly;
             public Boolean statsUserUplink;
@@ -328,6 +330,7 @@ public class V2RayConfig {
         public Integer level;
 
     }
+
     public static class DokodemoDoorInboundConfigurationObject implements InboundConfigurationObject {
 
         public String address;
@@ -412,11 +415,14 @@ public class V2RayConfig {
 
         public List<ClientObject> clients;
         public String decryption;
+        public FallbackObject fallback;
         public List<FallbackObject> fallbacks;
 
         public static class ClientObject {
 
             public String id;
+            public String flow;
+            public String encryption;
             public Integer level;
             public String email;
 
@@ -515,6 +521,7 @@ public class V2RayConfig {
         public Integer mtu;
         public Integer workers;
         public List<WireGuardOutboundConfigurationObject.WireGuardPeerObject> peers;
+        public Integer level;
 
     }
 
@@ -577,6 +584,9 @@ public class V2RayConfig {
     }
 
     public static class Hysteria2InboundConfigurationObject implements InboundConfigurationObject {
+
+        public Integer level;
+
     }
 
     public static class AnyTLSInboundConfigurationObject implements InboundConfigurationObject {
@@ -754,7 +764,17 @@ public class V2RayConfig {
 
             public String address;
             public Integer port;
-            public List<HTTPInboundConfigurationObject.AccountObject> users;
+            public List<UserObject> users;
+
+            public static class UserObject {
+
+                public Integer level;
+                public String email;
+                public String user;
+                public String pass;
+                public Map<String, String> headers;
+
+            }
 
         }
 
@@ -790,6 +810,7 @@ public class V2RayConfig {
                 public String user;
                 public String pass;
                 public Integer level;
+                public String email;
 
             }
 
@@ -814,6 +835,7 @@ public class V2RayConfig {
                 public Integer alterId;
                 public String security;
                 public Integer level;
+                public String email;
                 public String experiments;
 
             }
@@ -858,6 +880,7 @@ public class V2RayConfig {
         public List<String> pluginArgs;
         public String pluginWorkingDir;
         public Boolean uot;
+        public Integer level;
 
     }
 
@@ -877,6 +900,7 @@ public class V2RayConfig {
                 public String id;
                 public String encryption;
                 public Integer level;
+                public String email;
                 public String flow;
 
             }
@@ -916,6 +940,7 @@ public class V2RayConfig {
         public List<WireGuardPeerObject> peers;
         public List<Integer> reserved;
         public String domainStrategy;
+        public Integer level;
 
         public static class WireGuardPeerObject {
 
@@ -949,13 +974,12 @@ public class V2RayConfig {
     public static class Hysteria2OutboundConfigurationObject implements OutboundConfigurationObject {
 
         public List<ServerObject> servers;
+        public Integer level;
 
         public static class ServerObject {
 
             public String address;
             public Integer port;
-            public String email;
-            public Integer level;
 
         }
 
@@ -972,6 +996,7 @@ public class V2RayConfig {
         public Integer heartbeat;
         public Boolean zeroRTTHandshake;
         public Boolean udpOverStream;
+        public Integer level;
 
     }
 
@@ -984,6 +1009,7 @@ public class V2RayConfig {
         public Integer idleSessionTimeout;
         public Integer minIdleSession;
         public Boolean disableReuse;
+        public Integer level;
 
     }
 
@@ -993,6 +1019,7 @@ public class V2RayConfig {
         public Integer port;
         public String uuid;
         public String password;
+        public Integer level;
 
     }
 
@@ -1010,6 +1037,7 @@ public class V2RayConfig {
         public Boolean reuse;
         public String mode;
         public String domainStrategy;
+        public Integer level;
 
     }
 
@@ -1051,6 +1079,7 @@ public class V2RayConfig {
         public Boolean zeroRTTHandshake;
         public String serverName;
         public List<String> alpn;
+        public Integer level;
 
     }
 
