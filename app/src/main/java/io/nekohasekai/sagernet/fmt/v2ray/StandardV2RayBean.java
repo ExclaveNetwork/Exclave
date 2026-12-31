@@ -27,6 +27,8 @@ import io.nekohasekai.sagernet.fmt.shadowsocks.ShadowsocksBean;
 import io.nekohasekai.sagernet.fmt.socks.SOCKSBean;
 import io.nekohasekai.sagernet.fmt.trojan.TrojanBean;
 import io.nekohasekai.sagernet.ktx.NetsKt;
+import io.nekohasekai.sagernet.ktx.UUIDsKt;
+import kotlin.uuid.Uuid;
 import libexclavecore.Libexclavecore;
 
 public abstract class StandardV2RayBean extends AbstractBean {
@@ -179,7 +181,7 @@ public abstract class StandardV2RayBean extends AbstractBean {
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(42);
+        output.writeInt(43);
         super.serialize(output);
 
         output.writeString(uuid);
@@ -324,7 +326,17 @@ public abstract class StandardV2RayBean extends AbstractBean {
     public void deserialize(ByteBufferInput input) {
         int version = input.readInt();
         super.deserialize(input);
-        uuid = input.readString();
+        if ((this instanceof VMessBean || this instanceof VLESSBean) && version <= 42) {
+            String str = input.readString();
+            Uuid u = UUIDsKt.parseUUID(str);
+            if (u != null) {
+                uuid = u.toHexDashString();
+            } else {
+                uuid = UUIDsKt.uuid5(str);
+            }
+        } else {
+            uuid = input.readString();
+        }
         encryption = input.readString();
         type = input.readString();
 

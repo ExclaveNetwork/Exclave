@@ -742,15 +742,18 @@ fun StandardV2RayBean.toUri(): String? {
             }
         }
         is VMessBean -> {
-            builder.username = parseRayUUID(uuid) ?: parseUUID(uuid)?.toHexDashString() ?: uuid5(uuid)
+            val u = Uuid.parseHexDashOrNull(uuid) ?: Uuid.parseHexOrNull(uuid)
+            require(u != null) { "invalid uuid" }
+            builder.username = u.toHexDashString()
             builder.addQueryParameter("encryption", encryption)
             if (alterId > 0) {
                 error("unsupported vmess alterId")
             }
         }
         is VLESSBean -> {
-            require(Uuid.parseHexDashOrNull(uuid) != null) { "invalid uuid" }
-            builder.username = uuid
+            val u = Uuid.parseHexDashOrNull(uuid) ?: Uuid.parseHexOrNull(uuid)
+            require(u != null) { "invalid uuid" }
+            builder.username = u.toHexDashString()
             when (encryption) {
                 "none" -> builder.addQueryParameter("encryption", "none")
                 "" -> error("unsupported vless encryption")
@@ -1044,14 +1047,31 @@ fun StandardV2RayBean.toUri(): String? {
 }
 
 fun parseRayUUID(str: String): String? {
-    if (str.isEmpty()) {
+    var text = str
+    var route: String? = null
+    val idx = text.lastIndexOf(':')
+    if (idx >= 0 && idx == text.length - 5) {
+        // https://github.com/XTLS/Xray-core/commit/15d4c8414e515fec8ea223de5e550379624339a9
+        try {
+            text.substring(idx + 1).also {
+                it.hexToByteArray()
+                route = it
+                text = text.substring(0, idx)
+            }
+        } catch (_: Exception) {}
+    }
+    if (text.isEmpty()) {
         return null
     }
-    if (str.length <= 30) {
+    if (text.length <= 30) {
         // See https://github.com/XTLS/Xray-core/blob/cd4ce973e9f6ef3a7acf9a7030927b4143f9ea47/common/uuid/uuid.go#L71-L83
-        return uuid5(str)
+        return if (route == null) {
+            uuid5(text)
+        } else {
+            uuid5(text).replaceRange(14, 18, route.lowercase())
+        }
     }
-    if (str.length < 32) {
+    if (text.length < 32) {
         return null
     }
     // https://github.com/v2fly/v2ray-core/blob/3861a919016991f2a2b65e460bcec18652e35a1e/common/uuid/uuid.go#L64-L88
@@ -1061,7 +1081,6 @@ fun parseRayUUID(str: String): String? {
     // 2418d087-648d499086e819dca1d006d3
     // 2418d087-648d-4990-86e8-19dca1d006d3💩
     // They are all valid.
-    var text = str
     val uuid = ByteArrayOutputStream()
     for (byteGroup in listOf(8, 4, 4, 4, 12)) {
         if (text[0] == '-') {
@@ -1073,7 +1092,11 @@ fun parseRayUUID(str: String): String? {
         uuid.write(text.substring(0, byteGroup).hexToByteArray())
         text = text.substring(byteGroup)
     }
-    return Uuid.fromByteArray(uuid.toByteArray()).toHexDashString()
+    return if (route == null) {
+        Uuid.fromByteArray(uuid.toByteArray()).toHexDashString()
+    } else {
+        Uuid.fromByteArray(uuid.toByteArray()).toHexDashString().replaceRange(14, 18, route.lowercase())
+    }
 }
 
 // https://github.com/XTLS/Xray-core/blob/52a412d9e2f5c2a5142b1b4e2ab3771dacb8b120/infra/conf/common.go#L292-L380

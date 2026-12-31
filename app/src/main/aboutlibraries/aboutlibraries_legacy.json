@@ -354,7 +354,7 @@
         },
         {
             "uniqueId": "com.google.protobuf:protobuf-java",
-            "artifactVersion": "4.37.0"
+            "artifactVersion": "4.37.1"
         },
         {
             "uniqueId": "com.google.zxing:core",
